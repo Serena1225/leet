@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LEET Master — 2027 법학적성시험 통합 학습 스튜디오</title>
+<style>
+  :root {
+    --green: #58CC02;
+    --green-dark: #46A302;
+    --green-bg: #E7F9D5;
+    --blue: #1CB0F6;
+    --blue-dark: #1899D6;
+    --blue-bg: #DDF4FF;
+    --purple: #CE82FF;
+    --purple-dark: #A560E8;
+    --purple-bg: #F3E5FF;
+    --amber: #FFC800;
+    --amber-dark: #E5A400;
+    --amber-bg: #FFF5D1;
+    --red: #FF4B4B;
+    --red-dark: #EA2B2B;
+    --red-bg: #FFDFE0;
+    --bg: #F7F8FA;
+    --card: #FFFFFF;
+    --text: #1F2937;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 84px;
+  }
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--green-dark);
+    letter-spacing: -0.3px;
+  }
+  .brand-badge {
+    background: var(--green);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .stats-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+  }
+  .stat-pill.xp { color: #B45309; background: var(--amber-bg); border-color: #FDE68A; }
+  .stat-pill.dday { color: #1D4ED8; background: var(--blue-bg); border-color: #BAE6FD; }
+
+  /* Container */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 0 var(--border);
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 12px 0;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #58CC02 0%, #3EA800 100%);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 0 var(--green-dark);
+  }
+  .hero h2 { margin: 0 0 6px 0; font-size: 21px; font-weight: 800; }
+  .hero p { margin: 0 0 14px 0; opacity: 0.94; font-size: 14px; }
+  .progress-wrap {
+    background: rgba(255,255,255,0.28);
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--amber);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  /* Buttons (Duolingo 3D style) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.08s ease, filter 0.12s ease;
+    font-family: inherit;
+  }
+  .btn:active { transform: translateY(2px); }
+  .btn-green { background: var(--green); color: #fff; box-shadow: 0 3px 0 var(--green-dark); }
+  .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 3px 0 var(--blue-dark); }
+  .btn-purple { background: var(--purple); color: #fff; box-shadow: 0 3px 0 var(--purple-dark); }
+  .btn-red { background: var(--red); color: #fff; box-shadow: 0 3px 0 var(--red-dark); }
+  .btn-ghost { background: #fff; color: var(--text); border: 2px solid var(--border); box-shadow: 0 2px 0 var(--border); }
+  .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+  .btn-full { width: 100%; }
+
+  /* Grid & Pills */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .subtabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .subtabs::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--blue-bg);
+    border-color: var(--blue);
+    color: var(--blue-dark);
+  }
+  .chip.green.active {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: var(--green-dark);
+  }
+  .chip.purple.active {
+    background: var(--purple-bg);
+    border-color: var(--purple);
+    color: var(--purple-dark);
+  }
+
+  /* Quiz UI */
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--blue-bg);
+    color: var(--blue-dark);
+  }
+  .tag.green { background: var(--green-bg); color: var(--green-dark); }
+  .tag.purple { background: var(--purple-bg); color: var(--purple-dark); }
+  .tag.amber { background: var(--amber-bg); color: #B45309; }
+  .tag.red { background: var(--red-bg); color: var(--red-dark); }
+
+  .q-stem {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0 0 12px 0;
+    color: #111827;
+  }
+  .passage-box {
+    background: #F9FAFB;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 14px;
+    line-height: 1.72;
+    margin-bottom: 12px;
+    white-space: pre-line;
+  }
+  .bogi-box {
+    background: #FFFBEB;
+    border: 1.5px solid #FDE68A;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.68;
+    margin-bottom: 14px;
+    white-space: pre-line;
+  }
+  .bogi-title {
+    font-weight: 800;
+    font-size: 12px;
+    color: #92400E;
+    margin-bottom: 6px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+  .choice-list { display: flex; flex-direction: column; gap: 8px; }
+  .choice-btn {
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: all 0.12s ease;
+    font-family: inherit;
+    line-height: 1.5;
+  }
+  .choice-btn:hover { border-color: var(--blue); background: #F8FCFF; }
+  .choice-num {
+    flex: 0 0 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .choice-btn.selected { border-color: var(--blue); background: var(--blue-bg); }
+  .choice-btn.selected .choice-num { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .choice-btn.correct { border-color: var(--green); background: var(--green-bg); color: #14532D; }
+  .choice-btn.correct .choice-num { background: var(--green); border-color: var(--green); color: #fff; }
+  .choice-btn.wrong { border-color: var(--red); background: var(--red-bg); color: #7F1D1D; }
+  .choice-btn.wrong .choice-num { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .explain-box {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #F0FDF4;
+    border: 2px solid #BBF7D0;
+    font-size: 13.5px;
+    line-height: 1.68;
+    white-space: pre-line;
+  }
+  .explain-box.wrong-exp {
+    background: #FEF2F2;
+    border-color: #FECACA;
+  }
+
+  /* Concept Card */
+  .concept-box {
+    background: #F5F3FF;
+    border: 2px solid #DDD6FE;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    white-space: pre-line;
+  }
+
+  /* Roadmap Table */
+  .roadmap-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    gap: 8px;
+    font-size: 13.5px;
+  }
+  .roadmap-item:last-child { border-bottom: none; }
+  .round-checks { display: flex; gap: 6px; }
+  .round-btn {
+    width: 30px;
+    height: 28px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .round-btn.done {
+    background: var(--green);
+    border-color: var(--green-dark);
+    color: #fff;
+  }
+
+  /* OMR Grid */
+  .omr-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    gap: 8px;
+  }
+  .omr-num { font-weight: 800; font-size: 13px; width: 32px; color: var(--muted); }
+  .omr-bubbles { display: flex; gap: 6px; }
+  .bubble {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .bubble.picked { background: var(--blue); border-color: var(--blue-dark); color: #fff; }
+  .bubble.ans-ok { background: var(--green); border-color: var(--green-dark); color: #fff; }
+  .bubble.ans-bad { background: var(--red); border-color: var(--red-dark); color: #fff; }
+  .bubble.ans-key { border-color: var(--green); color: var(--green-dark); box-shadow: 0 0 0 2px var(--green-bg); }
+  .omr-status { font-size: 12px; font-weight: 800; width: 44px; text-align: right; }
+
+  /* Form controls */
+  select, input[type="text"], textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+    color: var(--text);
+  }
+  textarea { resize: vertical; min-height: 76px; }
+
+  /* Bottom Navigation (6 Tabs) */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    background: #fff;
+    border-top: 2px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 6px 4px env(safe-area-inset-bottom, 6px);
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 2px;
+    border-radius: 12px;
+    cursor: pointer;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    position: relative;
+  }
+  .nav-btn .ico { font-size: 19px; line-height: 1.1; }
+  .nav-btn.active {
+    color: var(--blue-dark);
+    background: var(--blue-bg);
+  }
+  .nav-badge {
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    background: var(--red);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 999px;
+    display: none;
+  }
+  .nav-badge.show { display: inline-block; }
+
+  .footer-credit {
+    text-align: center;
+    font-size: 11px;
+    color: #9CA3AF;
+    margin-top: 18px;
+    letter-spacing: 0.4px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span>LEET Master</span>
+    <span class="brand-badge">2027</span>
+  </div>
+  <div class="stats-row">
+    <span class="stat-pill dday" id="hdr-dday">D-...</span>
+    <span class="stat-pill xp">⚡ <span id="hdr-xp">0</span> XP</span>
+  </div>
+</header>
+
+<main class="container">
+  <!-- 1. 홈 -->
+  <section id="tab-home" class="tab-panel active">
+    <div class="card hero">
+      <h2>2027학년도 LEET 완전 정복</h2>
+      <p id="hero-sub">시험일 2027년 7월 18일 · 논개매 → 강약매 → 기출 → 모의고사</p>
+      <div class="progress-wrap"><div class="progress-bar" id="home-progress-bar" style="width:0%"></div></div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+        <span>전체 문제 풀이 진도</span>
+        <span id="home-progress-txt">0 / 0 완료</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>학습 코스 바로가기</span>
+        <span class="tag green">추천 순서</span>
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-green" onclick="switchTab('nongae')">1. 논개매 (과별 학습)</button>
+        <button class="btn btn-blue" onclick="switchTab('gangyak')">2. 강약매 (1~4강)</button>
+        <button class="btn btn-purple" onclick="switchTab('gichul')">3. 기출 · 전연도 OMR</button>
+        <button class="btn btn-ghost" onclick="switchTab('mock')">4. 2027 모의고사</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>오늘의 학습 체크</span>
+        <button class="btn btn-sm btn-ghost" onclick="resetDaily()">초기화</button>
+      </div>
+      <div id="daily-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>데이터 백업 · 복원</span>
+        <span class="tag">로컬 자동저장</span>
+      </div>
+      <p class="card-sub">브라우저를 닫아도 진도와 오답노트가 자동 저장됩니다. 기기 이동 시 JSON으로 백업하세요.</p>
+      <div class="grid-2">
+        <button class="btn btn-ghost btn-sm" onclick="exportBackup()">JSON 백업 다운로드</button>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('import-file').click()">JSON 복원하기</button>
+      </div>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)">
+    </div>
+
+    <div class="footer-credit">Choi Jeehyun</div>
+  </section>
+
+  <!-- 2. 논개매 -->
+  <section id="tab-nongae" class="tab-panel">
+    <div class="subtabs" id="nongae-subtabs">
+      <button class="chip green active" onclick="setNongaeView('quiz', this)">과별 문제 풀기 (T0~T7)</button>
+      <button class="chip green" onclick="setNongaeView('roadmap', this)">전 단원 회독표 (T0~T100)</button>
+    </div>
+
+    <div id="nongae-quiz-view">
+      <div class="subtabs" id="nongae-topic-chips"></div>
+      <div id="nongae-concept-area"></div>
+      <div id="nongae-questions-area"></div>
+    </div>
+
+    <div id="nongae-roadmap-view" style="display:none;">
+      <div class="card">
+        <div class="card-title">
+          <span>논리개념 매뉴얼 6.3 회독 트래커</span>
+          <span class="tag green" id="roadmap-stat">0%</span>
+        </div>
+        <p class="card-sub">1회독 → 2회독(필수) → 3회독(선택) 버튼을 눌러 진도를 기록하세요.</p>
+        <div id="roadmap-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 강약매 -->
+  <section id="tab-gangyak" class="tab-panel">
+    <div class="subtabs" id="gangyak-topic-chips"></div>
+    <div id="gangyak-concept-area"></div>
+    <div id="gangyak-questions-area"></div>
+  </section>
+
+  <!-- 4. 기출 -->
+  <section id="tab-gichul" class="tab-panel">
+    <div class="subtabs">
+      <button class="chip purple active" onclick="setGichulView('solve', this)">핵심 기출 실전 풀이</button>
+      <button class="chip purple" onclick="setGichulView('omr', this)">전 연도 OMR 자동 채점기</button>
+    </div>
+
+    <div id="gichul-solve-view">
+      <div class="subtabs" id="gichul-filter-chips"></div>
+      <div id="gichul-questions-area"></div>
+    </div>
+
+    <div id="gichul-omr-view" style="display:none;">
+      <div class="card">
+        <div class="card-title">
+          <span>2009예비 ~ 2027 LEET OMR 채점기</span>
+          <span class="tag purple" id="omr-score-badge">대기중</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <select id="omr-year" onchange="renderOMR()"></select>
+          <select id="omr-subj" onchange="renderOMR()">
+            <option value="churi">추리논증 (홀수형)</option>
+            <option value="eoneo">언어이해 (홀수형)</option>
+          </select>
+        </div>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <button class="btn btn-green btn-sm" onclick="gradeOMR()">채점하기</button>
+          <button class="btn btn-ghost btn-sm" onclick="clearOMR()">답안 초기화</button>
+        </div>
+        <div id="omr-result-banner" style="display:none; margin-bottom:12px;"></div>
+        <div id="omr-list" style="max-height:460px; overflow-y:auto; border:1.5px solid var(--border); border-radius:12px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 모의고사 -->
+  <section id="tab-mock" class="tab-panel">
+    <div class="subtabs" id="mock-round-chips"></div>
+    <div class="card" style="padding:12px 16px; background:#F0F9FF; border-color:#BAE6FD;">
+      <div style="font-size:13px; font-weight:700; color:#0369A1;">
+        2027학년도 큐나이 추리논증 모의고사 (1~4회차) · 직접 검증 완료된 정답과 상세 논리 해설이 수록되어 있습니다.
+      </div>
+    </div>
+    <div id="mock-questions-area"></div>
+  </section>
+
+  <!-- 6. 오답노트 -->
+  <section id="tab-wrong" class="tab-panel">
+    <div class="card">
+      <div class="card-title">
+        <span>오답노트 · 논리 회고</span>
+        <span class="tag red" id="wrong-count-tag">0문항</span>
+      </div>
+      <p class="card-sub">틀린 문제는 자동으로 이곳에 저장됩니다. '왜 틀렸는지' 앵커 서술어·논리 조건 중심으로 한 줄 회고를 남겨보세요.</p>
+      <div class="subtabs" id="wrong-filter-chips">
+        <button class="chip active" onclick="filterWrong('all', this)">전체</button>
+        <button class="chip" onclick="filterWrong('nongae', this)">논개매</button>
+        <button class="chip" onclick="filterWrong('gangyak', this)">강약매</button>
+        <button class="chip" onclick="filterWrong('gichul', this)">기출</button>
+        <button class="chip" onclick="filterWrong('mock', this)">모의고사</button>
+      </div>
+      <div id="wrong-list"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="ico">🏠</span><span>홈</span></button>
+  <button class="nav-btn" data-tab="nongae" onclick="switchTab('nongae')"><span class="ico">📐</span><span>논개매</span></button>
+  <button class="nav-btn" data-tab="gangyak" onclick="switchTab('gangyak')"><span class="ico">⚖️</span><span>강약매</span></button>
+  <button class="nav-btn" data-tab="gichul" onclick="switchTab('gichul')"><span class="ico">📚</span><span>기출</span></button>
+  <button class="nav-btn" data-tab="mock" onclick="switchTab('mock')"><span class="ico">📝</span><span>모의고사</span></button>
+  <button class="nav-btn" data-tab="wrong" onclick="switchTab('wrong')"><span class="ico">🔖</span><span>오답노트</span><span class="nav-badge" id="nav-wrong-badge">0</span></button>
+</nav>
+
+<script>
+// ================= DATA =================
+const NONGAE_CONCEPTS = {
+  "T0": {
+    title: "T0. 왜 논리학인가?",
+    summary: "• 독해시험(LEET/PSAT)의 기본 구조: [지문(전제) → 선지(결론)]의 지지관계 판단.\n• 추리(추론): 전제로부터 결론(논리적 귀결)을 이끌어냄.\n• 논증: 결론을 정당화하기 위해 전제를 내세움.\n• 핵심 경계선: 논리학(인공언어)을 자연언어(한국어)에 적용할 수 있는 경계선을 구분하는 것이 최우선."
+  },
+  "T1": {
+    title: "T1. 논리적 가능성",
+    summary: "• 가능성의 3층위: 기술적 가능성 → 물리적 가능성 → 논리적 가능성(무모순적·상상가능).\n• 참(진리)과 가능성: 참이면 반드시 논리적 가능성이 있으나, 논리적 가능성이 있다고 해서 참(진리)은 아니다.\n• 칸트 윤리학 응용: [의무에서 비롯하는 행위 → 의무에 맞는 행위] (역은 성립 안 함)."
+  },
+  "T2": {
+    title: "T2. 타당한 추론",
+    summary: "• 타당한 추론(Valid): 전제가 모두 참일 때 결론이 거짓일 논리적 가능성이 없는 추론(진리보존적).\n• 건전한 추론(Sound): 타당한 추론 + 전제가 실제로 모두 참.\n• 핵심 주의: 전제의 실제 참/거짓 여부와 추론의 타당성은 별개! 가정적 전제에서 출발해도 추론 자체는 타당할 수 있다."
+  },
+  "T3": {
+    title: "T3. 모순",
+    summary: "• 모순관계: 동시에 참일 수도, 동시에 거짓일 수도 없는 관계 (P와 ~P).\n• 반대관계: 동시에 참일 수는 없으나, 동시에 거짓일 수는 있는 관계.\n• 모순적(비일관적/양립불가능): 동시에 참인 세계를 상상할 수 없음.\n• 수행적 모순: 말한 내용과 그 발화에 수반되는 조건·행위가 충돌 (예: '절대적인 것은 없다')."
+  },
+  "T4": {
+    title: "T4. 명제",
+    summary: "• 명제: 참·거짓(진릿값)을 가질 수 있는 평서문의 의미.\n• 지표사(오늘/어제/나/여기): 발화 맥락에 따라 지시 대상이 달라짐.\n• 사용과 언급: 대상 자체를 가리킬 때는 사용(돼지), 언어 표현 자체를 가리킬 때는 언급('돼지'). 올바른 번역 시 인용부호 안의 표현은 그대로 유지."
+  },
+  "T5": {
+    title: "T5. 참 (진리론)",
+    summary: "• 대응론(사실과 일치) / 정합론(기존 명제 체계와 일관·함축) / 실용주의(유용한 결과).\n• 수축주의(최소주의·잉여론·탈인용부호론): '~는 참이다'에 실질적 속성이 없다고 봄.\n• 참의 3구분: 필연/우연(형이상학), 선험/후험(인식론), 분석/종합(의미론)."
+  },
+  "T6": {
+    title: "T6. 표준논리",
+    summary: "• 표준논리(2치논리)의 3공리: 동일률(P→P), 배중률(P∨~P), 모순율(~(P∧~P)).\n• 비표준논리(퍼지논리 등): 0과 1 사이의 부분적 진릿값(원소성 정도)을 허용하며 배중률·무모순율이 성립하지 않음.\n• 원소성 정도 ≠ 확률!"
+  },
+  "T7": {
+    title: "T7. 가능세계",
+    summary: "• 가능세계: 세계의 가능한 상태(경우의 수). 현실세계도 가능세계 중 하나.\n• P는 가능하다 ≡ P가 참인 가능세계가 적어도 하나 존재한다.\n• P는 필연적이다 ≡ 모든 가능세계에서 P가 참이다.\n• 주의: 상상가능성(논리적 가능성)이 곧 형이상학적 가능성을 보장하지는 않는다."
+  }
+};
+
+const NONGAE_ROADMAP = [
+  "I. 기초: T0. 왜 논리학인가?", "I. 기초: T1. 논리적 가능성", "I. 기초: T2. 타당한 추론", "I. 기초: T3. 모순",
+  "I. 기초: T4. 명제", "I. 기초: T5. 참", "I. 기초: T6. 표준논리", "I. 기초: T7. 가능세계",
+  "II. 기호화: T8~10. 단칭/정언문장", "II. 기호화: T11~16. 부정/연언/선언/회로",
+  "II. 기호화: T17~21. 조건문 & 필요/충분조건", "II. 기호화: T22~29. 비로소/만/한/전제/중첩조건문",
+  "II. 기호화: T30~35. 동치/일상어/반사실 조건문",
+  "III. 술어논리: T36~39. 논의영역/전칭/특칭", "III. 술어논리: T40~44. 대당사각형/존재함축/양화사",
+  "III. 술어논리: T45~47. 보조사/다중양화문장",
+  "IV. 논리관계: T48~55. 양립가능/동치/실질함축", "IV. 논리관계: T56~66. 함축/전건긍정/후건부정/연쇄",
+  "IV. 논리관계: T67~77. 귀류법/딜레마/논증구조/추가전제", "IV. 논리관계: T78~89. 논리적 비약/모순관계",
+  "V~VI. 확장·부록: T90~100. 양상·의무·역설·외연과 내포"
+];
+
+const GANGYAK_CONCEPTS = {
+  "1강": {
+    title: "1강. 논증 평가와 강화·약화의 기본 구조",
+    summary: "• 강화: 결론의 개연성을 높이거나, 전제→결론의 연결고리(숨은 전제)를 뒷받침하거나, 반론을 차단.\n• 약화: 전제를 부정하거나, 전제가 참이어도 결론이 거짓일 반례를 제시하거나, 대안 가설을 제시.\n• 핵심 체크: 반드시 '누구의 어떤 주장(㉠/㉡)'을 겨냥하는지 표적을 먼저 고정할 것!"
+  },
+  "2강": {
+    title: "2강. 인과 추론과 대안 가설 (제3변수·역인과)",
+    summary: "• 상관관계 ≠ 인과관계: A와 B가 함께 변한다고 A→B가 아니다.\n• 대표 약화 패턴: ① 역인과(B→A), ② 제3변수/선택효과(C→A, C→B), ③ 우연한 일치.\n• 대표 강화 패턴: 다른 교란 변수를 통제했을 때도 동일한 인과 효과가 재현됨을 입증."
+  },
+  "3강": {
+    title: "3강. 과학적 가설과 실험 설계 (대조군·변인 통제)",
+    summary: "• 가설(H) → 예측(P): P가 관찰되면 H 강화, ~P가 관찰되면 H 약화(반증).\n• 경쟁 가설(H1 vs H2): H1만 예측하고 H2는 예측하지 못하는 '결정적 실험' 결과를 찾아야 함.\n• 변인 통제 실패 시: 두 변인이 동시에 변하면 어느 쪽이 원인인지 확정 불가."
+  },
+  "4강": {
+    title: "4강. 법학·사회과학 논쟁에서의 정책 평가",
+    summary: "• 규범/정책 논쟁에서는 '입법 목적', '수단의 적합성', '부작용(비용/형평성)'을 기준으로 강화·약화.\n• 선지 판단 시 상대방의 전제를 건드리는지, 아니면 당사자가 이미 인정한 사실(무관)인지 구별 필수."
+  }
+};
+
+const QUESTIONS = [
+  // ===== 논개매 (nongae) =====
+  {
+    id: "ng-t0-1", cat: "nongae", sub: "T0", source: "논개매 T0 문1 (5급15논리17)",
+    stem: "다음 글의 (가)~(다)에 대한 평가로 적절한 것만을 <보기>에서 모두 고르면?",
+    passage: "(가) 인지과학자 A는 인간이 심리적 편향, 배경적 믿음 때문에 논리학 규칙에 따라 사고하지 않는다는 실험결과를 내놓았다. 따라서 논리학은 인간의 실제적 사고방식을 기술할 수 없으며 그와 무관하다.\n(나) 실제 물체는 중력 외 다양한 요소의 영향으로 중력법칙을 위반하지만, 중력법칙은 이상적 상황을 다루므로 실제 운동의 중요한 측면을 부분적으로 기술한다. 마찬가지로 논리학도 인간 사고의 이상적 상황을 다루므로 인간의 실제 사고방식과 무관하지 않다.\n(다) 윤리학의 목표는 인간 행위방식의 규범을 제시하는 것이다. 실제 인간이 논리학 규칙을 엄격히 지키며 사고하지는 않지만, 논리학의 목적은 인간 사고방식의 규범을 제시하는 것이므로 인간의 사고방식과 무관하지 않다.",
+    bogi: "ㄱ. A의 실험결과와 동일한 결과를 동료학자들이 얻더라도 (나)의 주장은 약화되지 않는다.\nㄴ. 경쟁 상황에서는 인간의 행위가 윤리적 규범에 따라 이루어지지 않는 경우가 많다는 결과를 A가 내놓았다면, (다)의 주장은 약화된다.\nㄷ. (나)는 (다)가 주장하는 논리학의 규범적 역할을 부정한다.\nㄹ. (나)와 (다)는 모두 논리학이 인간의 실제적 사고방식을 완전히 기술하지는 못한다는 데 동의한다.",
+    choices: ["ㄱ, ㄴ", "ㄱ, ㄷ", "ㄱ, ㄹ", "ㄴ, ㄷ", "ㄷ, ㄹ"],
+    ans: 3,
+    exp: "• ㄱ(O): (나)는 애초에 인간이 논리학 규칙을 엄격히 지키지 않음을 인정하므로 동일 실험결과가 추가되어도 약화되지 않음.\n• ㄴ(X): (다) 역시 인간이 항상 윤리학 규범에 따라 행위하지 않음을 인정함.\n• ㄷ(X): (나)는 논리학이 이상적 상황을 다룬다고 보며 규범적 역할을 부정하지 않음.\n• ㄹ(O): (나)와 (다) 모두 실제 인간이 논리학 규칙을 엄격히 지키지는 않음을 인정."
+  },
+  {
+    id: "ng-t1-1", cat: "nongae", sub: "T1", source: "논개매 T1 문1 (7급22논리12)",
+    stem: "다음 <논증>에 대한 분석으로 적절한 것만을 <보기>에서 모두 고르면?",
+    passage: "우리는 죽음의 시기가 뒤로 미루어짐으로써 더 오래 사는 상황을 상상할 수 있다. 그런데 ㉠내가 더 일찍 태어나는 것은 상상할 수 없다. 나를 있게 하는 것은 특정한 정자와 난자의 결합이기 때문이다. 그러므로 ㉡내가 더 일찍 태어나는 일은 불가능하다. 결국 죽음 이후와는 달리 ㉢태어나기 이전의 비존재는 나쁘다고 말할 수 없다.",
+    bogi: "ㄱ. 냉동 보관된 정자와 난자가 수정되어 태어난 사람의 경우를 고려하면, ㉠은 거짓이다.\nㄴ. ㉠에 '어떤 사건이 가능하면, 그것의 발생을 상상할 수 있다.'라는 전제를 추가하면, ㉡을 이끌어 낼 수 있다.\nㄷ. ㉢에 '태어나기 이전의 비존재가 나쁘다면, 내가 더 일찍 태어나는 것이 가능하다.'라는 전제를 추가하면, ㉡의 부정을 이끌어 낼 수 있다.",
+    choices: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 5,
+    exp: "• ㄱ(O): 냉동 보관된 정자·난자가 더 일찍 해동되어 수정되는 경우를 상상할 수 있으므로 ㉠은 거짓.\n• ㄴ(O): 대우 '상상할 수 없으면 → 불가능하다'와 ㉠을 결합하면 전건긍정으로 ㉡ 도출.\n• ㄷ(O): ㉢(태어나기 이전의 비존재가 나쁘다)과 추가 전제를 결합하면 '더 일찍 태어나는 것이 가능하다'(~㉡) 도출."
+  },
+  {
+    id: "ng-t1-2", cat: "nongae", sub: "T1", source: "논개매 T1 문2 (외교13논리14)",
+    stem: "다음 글에서 추론할 수 있는 것을 <보기>에서 모두 고르면?",
+    passage: "어떤 일을 하는 것이 불가능하다면 그 일은 의무가 아니다. 물리적으로 불가능한 일은 모두 현실적으로 불가능하다. 첫째, '불가능'을 현실적 불가능으로 해석하면 먼 우주의 생물을 보호하는 것은 의무가 아니라는 점이 설명되지만, 현실적 불가능성의 기준을 제시하기 어려워 무엇이 의무가 아닌지 결정하기 어렵다. 둘째, '불가능'을 물리적 불가능으로 해석하면 기준은 분명하나, 먼 우주의 생물을 보호하는 일이 의무가 아니라는 것이 도출되지 않아 현실과 맞지 않는다.",
+    bogi: "ㄱ. '불가능'을 물리적으로 불가능한 것으로 이해하면 물리적으로 가능한 일은 의무이다.\nㄴ. '불가능'을 현실적으로 불가능한 것으로 이해하면 무엇이 의무가 아닌지 결정하기 어려울 수 있다.\nㄷ. 현실적으로 가능한 것들 중에는 물리적으로 불가능한 것도 있다.",
+    choices: ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 2,
+    exp: "• ㄱ(X): '불가능 → ~의무'에서 '~불가능 → 의무'를 도출하는 것은 전건부정의 오류.\n• ㄴ(O): 지문에 명시된 내용과 일치.\n• ㄷ(X): '물리적 불가능 → 현실적 불가능'의 대우는 '현실적 가능 → 물리적 가능'이므로 ㄷ은 모순."
+  },
+  {
+    id: "ng-t2-1", cat: "nongae", sub: "T2", source: "논개매 T2 문1 (2018 LEET 추리 17번)",
+    stem: "밑줄 친 '근거'로 적절한 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "교수: 독일에 낙타가 없고, B가 독일에 있다고 칩시다. 그럼 B에 낙타가 있을까요?\n농부: 그건 모르겠고 하여튼 세상에는 큰 도시들이 있는데, 그런 곳에는 꼭 낙타들이 있는 법이니까요. B가 큰 도시잖아요. 그러면 거기에 낙타가 있을 것입니다.\n대화를 마친 직후 교수는 농부가 논리적 추론을 전혀 할 줄 모른다고 판단했다. 하지만 얼마 후 녹취록에서 찾아낸 근거를 고려하여 자신의 판단이 성급했다고 생각했다.",
+    bogi: "ㄱ. 실제로 농부는 대화 중에 올바른 논증을 사용한 적이 있다.\nㄴ. 큰 도시에 낙타가 있고 B가 큰 도시라는 농부의 말은 거짓이 아니었다.\nㄷ. 농부는 순전히 가정적인 전제에서 시작하는 추론을 굳이 할 필요가 없다고 여긴 것 같다.",
+    choices: ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 3,
+    exp: "• ㄱ(O): 농부는 [큰 도시에는 낙타가 있다 + B는 큰 도시다 → B에는 낙타가 있다]라는 타당한 연역 논증을 사용함.\n• ㄴ(X): 전제의 실제 진위는 추론의 타당성(논리적 추론 능력)과 무관함.\n• ㄷ(O): 농부는 '독일에 낙타가 없다고 치자'는 가정적 전제를 수용하지 않았을 뿐임."
+  },
+  {
+    id: "ng-t3-1", cat: "nongae", sub: "T3", source: "논개매 T3 문3 (2021 LEET 추리 19번)",
+    stem: "<이론>에 대한 분석으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "'나는 지금이 여름이라고 믿지만 지금은 여름이 아니다'는 내용 자체에 모순이 없는데도 난센스로 들린다.\n<이론> '나는 p라고 믿는다'라고 주장하는 것은 많은 경우에 나의 심리상태 보고가 아니라, 대화 상대방을 고려하여 p를 완곡하게 주장하는 것이다. 따라서 위 주장은 사실상 '지금은 여름이지만 지금은 여름이 아니다'라는 모순된 내용을 표현하게 되어 난센스로 들린다.",
+    bogi: "ㄱ. <이론>이 옳다면, '너는 지금이 여름이라고 믿지만 지금은 여름이 아니다'라고 주장하는 것 역시 난센스로 들려야 할 것이다.\nㄴ. <이론>이 옳다면, '나는 지금이 여름이라고 믿지만 지금은 여름이 아니라고도 믿는다'라고 주장하는 것 역시 난센스로 들려야 할 것이다.\nㄷ. <이론>이 옳다면, '나는 지금이 여름이라고 믿지만 지금은 여름이 아니다'라고 마음속으로 말없이 판단하는 것 역시 난센스로 여겨져야 할 것이다.",
+    choices: ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 2,
+    exp: "• ㄱ(X): <이론>은 1인칭 '나는 p라고 믿는다'에 관한 설명이므로 2인칭 '너는'에 적용되지 않음.\n• ㄴ(O): <이론>에 따르면 '지금은 여름이지만 지금은 여름이 아니다'(P∧~P)라는 모순을 표현하므로 난센스로 들림.\n• ㄷ(X): <이론>은 '대화 상대방을 고려한 완곡한 주장'을 전제하므로 마음속의 말없는 판단에는 적용되지 않음."
+  },
+  {
+    id: "ng-t4-1", cat: "nongae", sub: "T4", source: "논개매 T4 문7 (2022 LEET 추리 23번)",
+    stem: "다음으로부터 추론한 것으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "인용 부호(작은따옴표)를 사용하면 언어 표현 자체에 대해 언급할 수 있다. (2) '돼지'는 두 음절로 이루어져 있다. 의 올바른 영어 번역은 (3) '돼지' has two syllables. 이며, (4) 'Pig' has one syllable. 은 참이지만 의미가 보존되지 않아 올바른 번역이 아니다. 즉 올바른 번역은 인용 부호 안의 표현 자체를 그대로 남겨 두어야 한다.\n(6) '돼지'는 글자 '돼'로 시작한다. / (7) 'Pig' starts with the letter 'P'.\n(8) '돼지'는 동물이다. / (9) '돼지' is an animal.",
+    bogi: "ㄱ. (6)을 (7)로 번역하는 것은 올바른 번역이 아니다.\nㄴ. (8)을 (9)로 번역하는 것은 올바른 번역이 아니다.\nㄷ. 서로 다른 언어에 속한 두 문장의 진릿값이 다르다는 사실은, 한 문장이 다른 문장의 올바른 번역이 아니라는 것을 보이기 위한 충분조건이긴 하지만, 필요조건은 아니다.",
+    choices: ["ㄴ", "ㄷ", "ㄱ, ㄴ", "ㄱ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 4,
+    exp: "• ㄱ(O): 인용부호 안의 '돼지'와 '돼'를 그대로 남겨두지 않았으므로 올바른 번역이 아님.\n• ㄴ(X): (8)과 (9) 모두 거짓이며 인용부호 안의 '돼지'를 그대로 남겨 의미를 보존했으므로 올바른 번역임.\n• ㄷ(O): 진릿값이 다르면 무조건 오역(충분조건)이지만, (2)와 (4)처럼 진릿값이 같아도 오역일 수 있으므로 필요조건은 아님."
+  },
+  {
+    id: "ng-t5-1", cat: "nongae", sub: "T5", source: "논개매 T5 문10 (5급19논리32)",
+    stem: "다음 글에 대한 분석으로 적절한 것만을 <보기>에서 모두 고르면?",
+    passage: "진리 다원주의에 의하면 ㉠수학과 사회적 규약이라는 서로 다른 영역에 속한 두 명제들의 진리 표현은 서로 다른 진리를 나타낸다. 한편 ㉡진리 표현은 명제가 속한 영역에 따라 다른 진리를 나타낸다는 주장은 진리가 진정한 속성일 때에만 성립한다. 그러므로 진리 다원주의는 ㉢진리가 진정한 속성이라는 것을 받아들여야 한다. 한편 ㉣언어 사용을 통해 어떤 속성에 대한 모든 것을 알 수 있다면 그것은 진정한 속성이 아니다. 진리 최소주의자들은 ㉤우리는 언어 사용을 통해 진리에 관한 모든 것을 알 수 있다고 주장한다.",
+    bogi: "ㄱ. ㉠과 ㉡은 함께 ㉢을 지지한다.\nㄴ. ㉣과 ㉤은 함께 ㉢을 반박한다.\nㄷ. ㉠, ㉡, ㉣은 함께 ㉤을 반박한다.",
+    choices: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 5,
+    exp: "• ㉠(다름), ㉡(다름→진정한 속성), ㉢(진정한 속성), ㉣(모두 알 수 있음→~진정한 속성), ㉤(모두 알 수 있음).\n• ㄱ(O): ㉠+㉡ → ㉢ (전건긍정).\n• ㄴ(O): ㉣+㉤ → ~㉢ (전건긍정으로 ㉢ 반박).\n• ㄷ(O): ㉠+㉡ → ㉢, ㉢+㉣ → ~㉤ (후건부정으로 ㉤ 반박)."
+  },
+  {
+    id: "ng-t6-1", cat: "nongae", sub: "T6", source: "논개매 T6 문1 (5급15논리35)",
+    stem: "다음 글에서 추론할 수 있는 것만을 <보기>에서 모두 고르면?",
+    passage: "2치 논리와 달리 퍼지논리는 부분적 참에 0과 1 사이의 실수값을 부여한다. 완전히 참은 1, 완전히 거짓은 0이다. 원소성의 정도는 특정 원소가 집합에 속하는 정도이며, 이는 확률 개념과 다르다. 병 A에는 순수한 물 집합의 원소성 정도가 0.9인 음료가, 병 B에는 순수한 물일 확률이 0.9인 음료가 담겨 있다. 2치 논리의 무모순율은 퍼지논리에서는 더 이상 유효하지 않다.",
+    bogi: "ㄱ. 전통적인 2치 논리와 퍼지논리 모두에서 참 또는 거짓의 진릿값이 일치하는 경우가 있다.\nㄴ. 만약 갑돌이가 대머리 집합에 속하는 원소성의 정도가 0.7이라면, '갑돌이는 대머리이다.'는 전통적인 2치 논리의 진릿값을 가지지 않는다.\nㄷ. 원소 a가 집합 S에 속할 확률과 원소 a가 집합 S에 속하는 원소성의 정도가 일치하는 경우, 퍼지논리는 무모순율의 법칙을 위반하지 않는다.",
+    choices: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 3,
+    exp: "• ㄱ(O): 완전히 참(1)이거나 완전히 거짓(0)인 명제에서는 두 논리의 진릿값이 일치.\n• ㄴ(O): 부분적 참(0.7)에는 1, 0의 2치 논리 진릿값을 할당할 수 없음.\n• ㄷ(X): 확률과 원소성 정도가 우연히 일치하는 것과 무모순율 위반 여부는 무관함."
+  },
+  {
+    id: "ng-t7-1", cat: "nongae", sub: "T7", source: "논개매 T7 문1 (5급16논리17)",
+    stem: "다음 글의 ㉠으로 가장 적절한 것은?",
+    passage: "A: 어떤 물질도 존재하지 않지만 나 자신은 영혼 상태로 존재하는 세계를 나는 상상할 수 있어. 따라서 나는 존재하지만 어떤 물질도 존재하지 않는 세계는 가능해. 그러므로 나의 본질은 영혼이지.\nB: 너는 ㉠잘못된 생각을 암묵적으로 전제하고 있어. 골드바흐의 명제가 참인 세계도 거짓인 세계도 상상할 수 있지만, 수학 명제는 참이면 거짓이 불가능하고 거짓이면 참이 불가능하므로 둘 중 하나는 분명히 가능하지 않아.",
+    bogi: "",
+    choices: [
+      "인간의 본질은 영혼이거나 물질이다.",
+      "우리가 상상할 수 있는 모든 세계는 가능하다.",
+      "우리가 상상할 수 없는 어떤 것도 참일 수 없다.",
+      "물질이 인간의 본질이 아니라는 것은 상상할 수 없다.",
+      "뇌과학이 다루는 문제와 수학이 다루는 문제는 동일하다."
+    ],
+    ans: 2,
+    exp: "A의 추론은 [상상할 수 있다(전제) → 가능하다(결론)]이므로, 이 추론이 성립하려면 [상상할 수 있는 모든 세계는 가능하다]라는 암묵적 전제가 필요하며 B는 골드바흐의 명제로 이를 반박하고 있음."
+  },
+
+  // ===== 강약매 (gangyak) =====
+  {
+    id: "gy-1-1", cat: "gangyak", sub: "1강", source: "2027 LEET 추리논증 1번",
+    stem: "다음 글에 대한 분석으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "X국은 Y국의 '하루심리제도'(법원 출석 전 서면으로 주장·쟁점 정리 및 증거 신청 완료 후 출석일 하루에 심리 마무리) 도입을 검토 중이다. 이에 반대하는 견해는 다음 세 논거를 든다.\n㉠ 서면으로 미리 쟁점을 정리하게 할 경우 지엽적인 사항을 다투는 서면공방을 촉발하여 재판의 신속한 진행을 방해한다.\n㉡ 당사자가 법관 앞에서 주장하는 행위는 훼손된 존엄성을 회복하기 위한 공적 행동이므로 법관 앞에서 주장할 기회를 충분히 보장하여야 한다.\n㉢ 심리를 하루에 마무리하면 당사자가 대면 공방 중 화해로 사건을 종결할 기회가 제한되어 자기결정권이 존중받지 못한다.",
+    bogi: "ㄱ. Y국에서 대다수의 소송당사자가 서면만으로는 상대방의 합의 의사를 파악하기 어렵다는 이유로 하루심리제도 이용을 기피한다면, ㉢은 강화된다.\nㄴ. Y국에서 대다수의 소송당사자가 하루심리제도에 불만을 표시하였으며 그 이유가 법관을 만날 기회가 줄어들어 재판절차에서 소외된다는 것이었다면, ㉡은 강화된다.\nㄷ. Y국에서 하루심리제도가 적용되는 사건의 경우, 재판에 불필요하더라도 당사자들이 법원에 출석하기 전에 쟁점정리와 증거신청을 위하여 3회 이상 서면을 교환하도록 한다면, ㉠은 강화된다.",
+    choices: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄱ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 5,
+    exp: "• ㄱ(O): 서면만으로 합의(화해) 의사 파악이 어렵다는 경험적 근거는 화해 기회 제한(㉢)을 강화.\n• ㄴ(O): 법관 대면 기회 축소로 인한 소외감은 법관 앞 주장 기회 보장 필요성(㉡)을 강화.\n• ㄷ(O): 재판에 불필요한 3회 이상 서면 교환 강제는 지엽적 서면공방에 따른 신속성 저해(㉠)를 강화."
+  },
+  {
+    id: "gy-1-2", cat: "gangyak", sub: "1강", source: "2026 LEET 추리논증 5번",
+    stem: "다음 글에 대한 평가로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "X국에서 피의자가 불구속 상태에서 피해자에게 보복하는 사건이 늘자 '피해자에 대한 보복 우려'를 새로운 구속사유로 추가할지 논쟁 중이다.\nA: 보복 우려가 있을 때 기존 구속사유를 억지로 적용하면 위법한 인신구속 비판이, 구속하지 않으면 보복 범죄 방치 지적이 있었다. 따라서 '보복 우려'를 명시적 구속사유로 도입해야 한다.\nB: 현행 제도는 구속과 불구속 중 양자택일 한계가 있다. 새 구속사유 추가 대신 불구속 상태에서 접촉 제한 등을 부과하는 '조건부 불구속 제도'를 도입하면 충분하다.",
+    bogi: "ㄱ. 피해자에 대한 보복 우려가 구속사유로 규정되어 있는지를 불문하고 그 사유만으로 피의자를 구속하는 것 자체가 인권침해라고 X국의 인권기구가 판단하였다면, 이는 A의 입장을 약화한다.\nㄴ. 조건부 불구속 제도가 도입되더라도 대부분의 판사가 보복 범죄 발생 시 직면할 사회적 비난을 피하기 위해 불구속보다는 구속으로 결정할 것이라는 연구 결과가 있다면, 이는 B의 입장을 강화한다.\nㄷ. A와 B 모두 현재의 제도로는 위법 소지에 대한 비판을 감수하고 인신을 구속하지 않는 한, 피해자에 대한 보복 우려를 해소할 수 없다는 점을 인정한다.",
+    choices: ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 3,
+    exp: "• ㄱ(O): 보복 우려만으로 구속하는 것 자체가 인권침해라면 이를 구속사유로 명시하자는 A의 입장이 약화됨.\n• ㄴ(X): 조건부 불구속 제도가 도입되어도 실효성이 없다면 B의 입장을 약화함(강화 X).\n• ㄷ(O): A는 기존 사유 억지 적용의 위법성을, B는 현행 제도의 양자택일 한계를 지적하며 현 제도의 한계를 공통 인정."
+  },
+  {
+    id: "gy-2-1", cat: "gangyak", sub: "2강", source: "2026 LEET 추리논증 29번",
+    stem: "다음 글에 대한 평가로 적절한 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "배우자가 있는 사람들이 없는 사람들에 비해 오래 산다는 결과에 대해 두 이론이 있다.\nA(보호 효과): 결혼은 배우자와의 연대감으로 스트레스를 줄이고, 질병 시 보살핌과 경제적 복지를 제공하며, 부양 책임으로 위험 행동을 자제하게 만든다.\nB(선택 효과): 원래 건강 상태가 좋고 건전한 생활양식을 가진 사람들이 결혼할 확률이 높기 때문이다.",
+    bogi: "ㄱ. 혼인상태별 금연율을 조사해보니 배우자가 있는 사람들의 금연율이 가장 높았다면, A는 강화되고 B는 약화된다.\nㄴ. 결혼한 사람들 중 부부 관계가 좋은 사람들과 좋지 못한 사람들 간 사망률의 차이가 없었다면, A는 약화되고 B는 강화된다.\nㄷ. 20대 집단을 장기 관찰한 결과, 30세에 결혼한 그룹이 20대 때는 미혼 그룹보다 건강상태가 나빴으나 40대에서는 건강상태가 향상되어 두 그룹 간 차이가 없어졌다면, A는 강화되고 B는 약화된다.",
+    choices: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 2,
+    exp: "• ㄱ(X): 기혼자의 높은 금연율은 결혼 후 자제(A) 때문일 수도, 원래 건전한 사람이 결혼(B)했기 때문일 수도 있어 B를 약화하지 못함.\n• ㄴ(X): 부부 관계 외에 경제적 복지·부양 책임 등 A의 다른 보호 요인이 있으므로 B가 직접 강화되지는 않음.\n• ㄷ(O): 결혼 전 건강이 오히려 나빴던 집단이 결혼 후 건강이 향상되었다면 선택 효과(B)는 반박되고 보호 효과(A)가 강하게 지지됨."
+  },
+  {
+    id: "gy-2-2", cat: "gangyak", sub: "2강", source: "2025 LEET 추리논증 28번",
+    stem: "다음 글에 대한 평가로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "<가설>\nA: 부정적 표정을 지닌 얼굴에 대한 기억률이 중성적 표정에 대한 기억률보다 높다.\nB: 부정적, 중성적 표정의 차이보다 학습 시와 검사 시 표정의 일치 여부가 기억률에 미치는 영향이 더 크다.\n<실험>\n실험 1: 두 집단이 각각 부정적 표정 / 중성적 표정을 학습한 후 학습 단계와 동일한 표정으로 기억 검사를 받았다.\n실험 2: 모두 부정적 표정을 학습한 후 검사 단계에서 각각 부정적 표정 / 중성적 표정으로 기억 검사를 받았다.",
+    bogi: "ㄱ. 실험 1의 결과, 두 집단의 기억률이 유사하다면 A는 약화된다.\nㄴ. 실험 2의 결과, 두 집단의 기억률이 유사하다면 A는 약화된다.\nㄷ. 실험 1의 결과 두 집단의 기억률이 유사하고, 실험 2의 결과 검사 시 부정적 표정을 본 집단의 기억률이 중성적 표정을 본 집단보다 높다면 B는 강화된다.",
+    choices: ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 3,
+    exp: "• ㄱ(O): 표정 일치 조건이 통제된 실험 1에서 부정적/중성적 표정 간 기억률 차이가 없다면 A 약화.\n• ㄴ(X): 실험 2는 표정 일치 여부를 검증하는 실험이므로 A 약화와 무관.\n• ㄷ(O): 실험 1(표정 종류 차이 없음) + 실험 2(표정 일치 시 기억률 높음)는 표정 일치의 영향이 더 크다는 B를 강화."
+  },
+  {
+    id: "gy-3-1", cat: "gangyak", sub: "3강", source: "2026 LEET 추리논증 37번",
+    stem: "다음 글에 대한 평가로 적절한 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "호박벌이 토마토 잎에 구멍을 내면 그렇지 않은 토마토보다 평균 30일 일찍 꽃을 피웠다. 이에 대해 세 가설을 세웠다.\n㉠ 꽃가루를 섭취하는 호박벌이 잎에 구멍을 뚫는 목적은 꽃을 빨리 피우게 해 꽃가루를 얻기 위한 것이다.\n㉡ 토마토 잎에 가해진 물리적 상처로 유발된 스트레스가 개화를 유도한다.\n㉢ 호박벌 타액에 존재하는 특정 물질이 토마토 잎 안으로 주입되어 개화를 유도한다.",
+    bogi: "ㄱ. 꽃가루를 먹은 호박벌보다 꽃가루를 먹지 못한 호박벌이 잎 구멍내기를 더 활발하게 했다면, ㉠은 강화된다.\nㄴ. 호박벌이 물어뜯은 상처와는 다른 모양으로 토마토 잎에 면도날로 구멍을 뚫었더니 개화시기가 빨라지지 않았다면, ㉡은 약화된다.\nㄷ. 토마토 잎에 면도날로 구멍을 뚫었더니 개화시기가 빨라지지 않았지만, 면도날로 구멍을 뚫고 호박벌의 타액 추출물을 처리하였더니 개화시기가 크게 앞당겨졌다면, ㉢은 강화된다.",
+    choices: ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 5,
+    exp: "• ㄱ(O): 꽃가루가 부족할수록 잎 구멍내기가 활발하다면 꽃가루 획득 목적 가설(㉠) 강화.\n• ㄴ(O): 물리적 상처를 냈음에도 개화가 빨라지지 않았다면 물리적 스트레스 가설(㉡) 약화.\n• ㄷ(O): 상처 단독은 무효, 상처+타액 추출물에서 개화 촉진이면 타액 물질 가설(㉢) 강화."
+  },
+  {
+    id: "gy-3-2", cat: "gangyak", sub: "3강", source: "2025 LEET 추리논증 29번",
+    stem: "<실험>에 대한 평가로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "㉠여성은 남성들과 함께 모여서 작업하는 환경에서보다 남성들과는 따로 작업하는 환경에서 창조성을 더 잘 발휘할 것이다. 이를 검증하기 위해 남녀 듀엣 40쌍을 통제집단(20쌍, 남성 연주자 5명과 함께 합주 녹음)과 실험집단(20쌍, 여성 가수는 혼자 녹음실에서 녹음본을 들으며 따로 녹음)으로 나누어 창조적 표현 점수를 평가하였다.",
+    bogi: "ㄱ. 여성 가수의 점수가 통제집단보다 실험집단에서 높았다면 ㉠은 강화된다.\nㄴ. 여성 가수 전체 점수의 합이 남성 가수 전체 점수의 합보다 높았다면 ㉠은 강화된다.\nㄷ. 통제집단에서 여성 가수의 점수가 남성 가수에 비해 약간 낮았으나 실험집단에서 여성 가수의 점수가 남성 가수에 비해 높았다면 ㉠은 약화된다.",
+    choices: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 1,
+    exp: "• ㄱ(O): 함께 작업(통제)보다 따로 작업(실험)에서 여성 점수가 높으면 ㉠ 강화.\n• ㄴ(X): 남녀 전체 점수 합 비교는 작업 환경 차이에 따른 여성의 창조성 발휘(㉠)와 무관.\n• ㄷ(X): 오히려 실험집단에서 여성의 상대적 성과가 높아졌으므로 ㉠을 약화하지 않음."
+  },
+  {
+    id: "gy-4-1", cat: "gangyak", sub: "4강", source: "2025 LEET 추리논증 1번",
+    stem: "다음 논쟁에 대한 분석으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "부사관(7년)·장교(10년)의 의무복무기간을 사병(3년) 수준으로 단축하는 개정안에 대해 갑과 을이 논쟁한다.\n갑: 개정안에 반대한다. 장교·부사관은 국가 비용으로 장기간 훈련을 거쳐 임용되므로 지금의 기간은 직무역량을 충분히 활용하기 위한 최소 기간이다.\n을: 3년을 초과하는 복무기간은 직업활동 성격이 강하므로 장교·부사관의 직업의 자유와 행복추구권을 과도하게 침해한다.",
+    bogi: "ㄱ. 정보기술의 발달로 군의 자동화 및 첨단화가 빠르게 진행되어 직무역량 강화를 위한 시간과 비용이 예전보다 대폭 절감되었다면, 갑의 견해는 약화된다.\nㄴ. 의무복무의 이행방식은 본인의 의사에 따라 사병, 부사관, 장교 중에서 선택할 수 있고 장교와 부사관은 지원자 중 적격자만 선발된다는 사실은 을의 견해를 강화한다.\nㄷ. 사병의 의무복무기간을 3년으로 정한 규정이 헌법에 반하지 않는다고 헌법재판소가 판단하였다면, 갑의 견해는 강화되고 을의 견해는 약화된다.",
+    choices: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄱ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 1,
+    exp: "• ㄱ(O): 장기간·고비용 훈련이라는 갑의 핵심 전제가 흔들리므로 갑 약화.\n• ㄴ(X): 본인 자유 선택으로 지원한 것이라면 직업의 자유 침해라는 을의 견해는 오히려 약화됨.\n• ㄷ(X): 사병 3년 합헌 여부는 3년 초과 기간의 위헌성(을)이나 훈련비 회수(갑)와 무관."
+  },
+  {
+    id: "gy-4-2", cat: "gangyak", sub: "4강", source: "2026 LEET 추리논증 30번",
+    stem: "다음 글에 대한 평가로 적절한 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "이주민에 대한 태도 이론:\nA: 자신들과 가까운 집단(언어·문화 유사)일수록 긍정적 태도를 보인다.\nB: 일자리 경쟁이 심해지거나 규모가 커져 경제적 위협으로 인식되면 적대적 태도를 갖는다.\n○ X국: 동포, 대규모, 일자리 경쟁 / ○ Y국: 타민족, 비선호 일자리\n○ Z국: 동포, 매우 소규모 / ○ W국: 타민족, 대규모, 주요 일자리 경쟁",
+    bogi: "ㄱ. X국과 Y국 이주민 유입에 대한 찬성 정도에 차이가 없다면, A와 B 모두 강화된다.\nㄴ. Z국 이주민 유입에 대한 찬성 정도가 X국보다 크다면, A는 강화되고 B는 약화된다.\nㄷ. 이주민 유입에 대한 찬성 정도가 W, Y, Z국 순으로 커진다면, A와 B 모두 강화된다.",
+    choices: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄱ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 2,
+    exp: "• ㄱ(X): X(문화유사+위협큼)와 Y(문화다름+위협적음)의 찬성도가 같으면 두 요인이 상쇄된 것일 수도, 둘 다 영향이 없는 것일 수도 있어 단정 불가.\n• ㄴ(X): Z(동포+소규모) > X(동포+대규모·경쟁)는 경제적 위협 이론인 B를 강화함(약화 X).\n• ㄷ(O): W(타민족+경쟁) < Y(타민족+비경쟁)는 B를 강화, Y(타민족+비경쟁) < Z(동포+소규모)는 A를 강화."
+  },
+
+  // ===== 기출 실전 풀이 (gichul) =====
+  {
+    id: "gc-27-e1", cat: "gichul", sub: "언어이해", source: "2027 LEET 언어이해 1번",
+    stem: "윗글(클라이스트 『미하엘 콜하스』)의 내용과 일치하지 않는 것은?",
+    passage: "클라이스트의 소설 『미하엘 콜하스』(1810)에서 16세기 브란덴부르크의 말 장수 콜하스는 지주 귀족 벤첼에게 부당하게 말 두 필을 빼앗기고 적법한 구제가 좌절되자 폭력적 단죄를 결행한다. 괴테는 이를 '지독한 편집증'이라 평했으나, 예링은 부패한 법원에서 '더럽혀진 검'을 빼앗아 저항한 후 응분의 처벌을 받은 자로 보았다. 루터가 '국가가 존속하는 한 추방당하는 경우는 없다'고 꾸짖자 콜하스는 '추방이란 바로 법의 보호가 거부되었음을 뜻한다'고 답한다. 소설 집필 당시 유혈 혁명의 도래를 우려하던 클라이스트는 프로이센 개혁 운동에 참여하고 있었으며, 개혁을 성공시키려면 혁명적 추진력은 필요하다고 보았다.",
+    bogi: "",
+    choices: [
+      "프로이센 개혁 운동은 『미하엘 콜하스』의 발간 이전에 시작되었다.",
+      "추방에 대한 콜하스의 입장은 루터를 만난 후에도 변경되지 않았다.",
+      "콜하스가 행한 일련의 폭력적 항거에 대해 괴테와 예링이 내린 평은 엇갈렸다.",
+      "클라이스트는 폭력적 혁명에 반대했으나 혁명적 동력의 필요성에는 동의했다.",
+      "클라이스트는 자신이 살던 시대를 배경으로 쓴 소설에 과거 인물을 주인공으로 배치했다."
+    ],
+    ans: 5,
+    exp: "『미하엘 콜하스』(1810년 발간, 19세기 초)는 클라이스트 자신이 살던 시대가 아니라 '16세기 브란덴부르크'를 배경으로 쓴 소설이므로 ⑤는 일치하지 않습니다."
+  },
+  {
+    id: "gc-27-c4", cat: "gichul", sub: "추리논증", source: "2027 LEET 추리논증 4번",
+    stem: "다음으로부터 추론한 것으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "'위험에 처한 모든 사람을 도와야 한다'는 마땅히 가져야 할(정당화된) 도덕적 태도이지만, '해충을 보호해야 한다'는 그렇지 않다. 특정 도덕적 태도를 가지는 것이 꼭 그 태도에 따라 행동함을 함축하지는 않는다. 도덕적으로 유능한 사람은 마땅히 가져야 할 모든 도덕적 태도, 그리고 그러한 도덕적 태도만을 가진 사람이다. 정당화된 도덕적 태도 중 일부를 갖지 않은 사람은 '소극적 의미의 도덕적 무능', 정당화되지 않은 도덕적 태도를 가진 사람은 '적극적 의미의 도덕적 무능'이라 부른다.",
+    bogi: "ㄱ. 여러 질병을 옮기는 벌레를 내버려둔 사람은 적극적 의미에서 도덕적으로 무능하다.\nㄴ. 아군에 대해서만 구할 의무가 있다는 도덕적 태도를 가져, 바닷물에 빠져 죽을 위험에 처한 적군을 죽게 내버려둔 사람은 소극적 의미에서 도덕적으로 무능하다.\nㄷ. 도덕적으로 유능한 사람은, 소극적 의미에서는 도덕적으로 무능하지만 적극적 의미에서는 도덕적으로 무능하지 않은 사람이 가진 모든 도덕적 태도를 가지고 있다.",
+    choices: ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 4,
+    exp: "• ㄱ(X): 행동만으로는 어떤 도덕적 태도를 가졌는지 단정할 수 없음.\n• ㄴ(O): '아군에 대해서만 구할 의무'를 가졌으므로 '위험에 처한 모든 사람을 도와야 한다'는 정당화된 태도를 갖지 않음 → 소극적 무능.\n• ㄷ(O): 적극적 무능이 아닌 사람이 가진 태도는 모두 정당화된 태도이며, 유능한 사람은 정당화된 태도를 전부 가지므로 참."
+  },
+  {
+    id: "gc-27-c35", cat: "gichul", sub: "추리논증", source: "2027 LEET 추리논증 35번",
+    stem: "다음으로부터 추론한 것으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "에탄올과 메탄올 모두 ADH1에 의해 산화되지만 ADH1은 메탄올보다 에탄올에 훨씬 높은 결합 친화도를 가져 두 물질이 동시에 존재하면 우선적으로 에탄올의 산화를 촉매한다. 메탄올 자체의 독성은 크지 않으나 산화된 포름알데히드는 생성되자마자 ADH5에 의해 포름산으로 빠르게 전환되며, 포름산은 분해 속도가 매우 느려 대사성 산증과 시신경 손상을 유발한다. 메탄올 중독 치료제 포메피졸은 ADH1의 활성부위에 높은 친화도로 결합하여 ADH1의 기질에 대해 경쟁적 억제제로 작용한다.",
+    bogi: "ㄱ. 메탄올을 섭취했을 때 인체에 나타나는 독성은 주로 포름산에 의해 유발된다.\nㄴ. 메탄올에 중독된 환자에게 에탄올을 투여하면 메탄올이 포름알데히드로 산화되는 것을 일정 기간 억제할 수 있다.\nㄷ. 체내에서 포메피졸은 메탄올의 산화는 억제하지만 에탄올의 산화는 억제하지 않는다.",
+    choices: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 3,
+    exp: "• ㄱ(O): 포름알데히드는 즉시 포름산으로 전환되어 거의 검출되지 않고, 분해가 느린 포름산이 축적되어 독성을 유발.\n• ㄴ(O): ADH1이 에탄올에 훨씬 높은 친화도를 가지므로 에탄올 투여 시 메탄올 산화를 지연·억제 가능.\n• ㄷ(X): 포메피졸은 ADH1의 기질(에탄올과 메탄올 모두)에 대한 경쟁적 억제제이므로 에탄올 산화도 억제함."
+  },
+  {
+    id: "gc-26-c14", cat: "gichul", sub: "추리논증", source: "2026 LEET 추리논증 14번",
+    stem: "다음 글에 대한 분석으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "A: 동일한 선택지가 어떻게 기술되느냐에 따라 선호가 달라지는 것은 선호의 비합리성을 보여준다. 'a'와 'b'가 같은 것을 지칭할 때 a 대신 b를 대입해도 문장의 참·거짓이 바뀌지 않는다는 원리 P를 위반하기 때문이다.\nB: ㉠'잭'과 '런던의 연쇄 살인마'가 같은 사람을 지칭하더라도, '~를 원한다'·'~를 선호한다' 같은 문장에서는 a와 b가 같은 것을 지칭할 뿐만 아니라 내포적 의미도 동일해야 진리치가 바뀌지 않는다.",
+    bogi: "ㄱ. 원리 P가 사람들이 위반할 수 있는 규범적인 원칙이 아니라 절대로 거짓이 될 수 없는 논리적 원칙이라면, 한 사람이 두 선택지에 대해서 다른 선호를 갖고 있는 경우 그 두 선택지는 기술에서뿐만 아니라 실제로도 서로 다른 선택지이다.\nㄴ. ㉠이 참일 때, 제인이 런던의 연쇄 살인마가 체포되는 것을 선호하지만 잭이 체포되는 것은 선호하지 않는다면, A는 제인의 선호가 비합리적이라고 볼 것이다.\nㄷ. '2/3가 비어있는 물병'과 '1/3이 채워져 있는 물병'이 내포적 의미가 동일함을 아는 사람들도 둘에 대해 다른 선호를 보인다면, A와 B 모두 이를 선호의 비합리성을 보여주는 사례로 볼 것이다.",
+    choices: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 5,
+    exp: "• ㄱ(O): 원리 P(같은 것 지칭 → 진리치 불변)가 절대적 논리 원칙이면, 대우에 의해 선호 진리치가 다를 때 지칭 대상 자체가 달라야 함.\n• ㄴ(O): A는 지칭 대상 동일성만으로 원리 P를 적용하므로 비합리적이라 평가.\n• ㄷ(O): 지칭 대상과 내포적 의미가 모두 동일함에도 선호가 다르므로 A와 B의 기준 모두에 의해 비합리적 사례임."
+  },
+  {
+    id: "gc-09-e5", cat: "gichul", sub: "언어이해", source: "2009 LEET 언어이해 5번",
+    stem: "윗글(합의의 구속력)의 내용과 일치하지 않는 것은?",
+    passage: "로마의 법률가들이나 중세 영국의 판사들은 단순히 합의가 있다고 해서 당사자가 구속되거나 소송으로 이행을 강제할 수 있다고 보지 않았다. 그들은 선험적 전제 대신 구체적 분쟁의 현실적 해결을 중시했고, 소송은 기본적으로 손해 구제 수단이었다. 16세기 후반 물가 상승과 중세 교회법의 실질법적 사고방식이 결합하여 영국 법원의 공식적 입장이 전환되었지만, 과거 전통을 지지하는 판사들과의 논란은 200년 이상 이어졌다. 19세기 법률가들은 근대 철학의 인간 자율성에서 합의의 구속력 근거를 찾았다.",
+    bogi: "",
+    choices: [
+      "로마 시대의 법률가들은 원칙에 따른 일관성보다는 현실적인 고려를 중시하였다.",
+      "중세 영국의 판사들은 기본적으로 소송을 손해의 구제 수단으로 여겼다.",
+      "16세기 후반의 영국 판사들은 소송을 통한 합의의 이행 강제를 당연한 것으로 여겼다.",
+      "중세의 윤리 신학자들은 윤리적인 관점에서 합의 준수 의무를 인정하였다.",
+      "19세기의 법률가들은 근대 철학이 합의의 구속력을 설명하는 논리를 제공해 줄 수 있다고 보았다."
+    ],
+    ans: 3,
+    exp: "16세기 후반 공식 입장이 전환되었으나 과거 전통을 지지하는 판사들과의 논란이 종식되지 않았으며, 당연한 것으로 받아들여지기까지는 200년 이상이 더 필요했으므로 ③은 일치하지 않습니다."
+  },
+
+  // ===== 모의고사 (mock: 2027 큐나이 1~4회차) =====
+  {
+    id: "mk-1-2", cat: "mock", sub: "1회차", source: "2027 큐나이 모의고사 1회차 2번",
+    stem: "<견해>에 대한 분석으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "[규정] 제1조 행정청은 법적 근거에 흠결이 있는 수익적 행정행위를 직권취소할 수 있다. 제2조 당사자의 신뢰는 보호되어야 하나 '정당하지 않은 경우'에는 그러하지 않다. 제3조 신뢰가 정당하더라도 공익이 사익을 정당화할 만큼 크다면 취소할 수 있다.\n<사례> 행정청 A는 흠결이 있는 규정 X에 근거해 갑·을에게 보조금을 지급했다가 갑의 지급 결정만 직권취소했다. 갑은 속임수를 쓰지 않았다.\n<견해> 첫째, 갑은 속임수를 쓰지 않았으므로 신뢰가 정당하며 ㉠A의 직권취소는 신뢰보호 원칙 위반이다. 둘째, 을은 유지하면서 갑만 취소한 것은 ㉡합리적 이유 없는 부당한 차별이다.",
+    bogi: "ㄱ. 제2조 단서의 '정당하지 않은 경우'에 속임수뿐만 아니라 규정의 흠결을 중대한 과실로 알지 못한 경우도 포함되며 갑에게 그러한 과실이 인정된다면, ㉠은 약화된다.\nㄴ. A의 직권취소로 갑이 입을 재산상 피해보다 흠결 있는 보조금 집행을 시정하여 얻는 국가재정 건전성 확보라는 공익이 압도적으로 크다면, ㉠은 강화된다.\nㄷ. 을의 보조금은 이미 전액 소모되어 환수 실익이 없는 반면, 갑의 보조금은 미집행 상태여서 즉시 회수해 다른 긴급 사업에 투입할 필요성이 컸다면, ㉡은 약화된다.",
+    choices: ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 3,
+    exp: "• ㄱ(O): 갑에게 중대한 과실이 있어 신뢰가 정당하지 않다면 ㉠(신뢰보호 원칙 위반) 약화.\n• ㄴ(X): 제3조 이익형량에 따라 공익이 압도적으로 크면 직권취소가 정당화되므로 ㉠은 강화가 아니라 약화됨.\n• ㄷ(O): 갑만 취소할 합리적 이유가 존재하므로 ㉡(부당한 차별) 약화."
+  },
+  {
+    id: "mk-1-4", cat: "mock", sub: "1회차", source: "2027 큐나이 모의고사 1회차 4번",
+    stem: "[규정]의 적용으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "제1조 수탁자가 의무 위반으로 손해를 입히면 배상 책임을 지며, 복수 수탁자는 최종 배상액을 균등 분할 부담한다.\n제2조 배상 청구권은 주수익자가 행사하며, 사망한 경우에만 예비수익자가 승계한다. 파산 시 파산관재인이 대신 행사한다.\n제3조 사전 서면 동의가 있으면 법정 손해액의 50%로 감경한다. 단, 고의적 기망으로 얻은 동의는 효력이 없다.\n제4조 전체 신탁재산이 1억 원 초과면 실제 손해액의 80%, 1억 원 이하면 100%를 법정 손해액으로 산정한다.\n[사례 1] 신탁 X(1.5억): 갑·을이 기망 없이 병의 서면 동의를 얻어 운용 중 5천만 원 손해 발생. 병 파산(예비수익자 A).\n[사례 2] 신탁 Y(8천만): 단독 정이 고의적 기망으로 무의 서면 동의를 얻어 운용 중 3천만 원 손해 발생. 무 사망(예비수익자 기).",
+    bogi: "ㄱ. 신탁 X의 예비수익자 A는 주수익자 병이 파산하였으므로 예외적으로 갑을 상대로 직접 배상 청구권을 행사할 수 있다.\nㄴ. 신탁 X에서 주수익자의 서면 동의가 있었으므로, 갑이 병의 파산관재인에게 배상해야 할 최종 금액은 1천만 원이다.\nㄷ. 신탁 Y에서 주수익자 무의 서면 동의가 있었음에도 불구하고, 기는 정을 상대로 3천만 원 전액의 배상을 청구할 수 있다.",
+    choices: ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 4,
+    exp: "• ㄱ(X): 병은 사망이 아니라 파산이므로 파산관재인이 행사하며 예비수익자 A는 행사 불가.\n• ㄴ(O): 1.5억(>1억) → 법정손해액 5천만×80%=4천만 → 서면동의 50% 감경=2천만 → 갑·을 균등분할 각 1천만.\n• ㄷ(O): 8천만(≤1억) → 법정손해액 3천만×100%=3천만 → 고의적 기망으로 감경 배제 → 무 사망으로 예비수익자 기가 3천만 전액 청구 가능."
+  },
+  {
+    id: "mk-2-4", cat: "mock", sub: "2회차", source: "2027 큐나이 모의고사 2회차 4번",
+    stem: "다음 규정과 사례로부터 추론한 것으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "제1조 토지수용은 광역사업 또는 지역사업(수용 면적 600㎡ 이상)에 한해 허용된다.\n제2조 종전 보상단가: 광역 200만 원/㎡, 지역 100만 원/㎡.\n제3조 2026.4.1.부터 개정 단가(광역 300만, 지역 150만) 적용. 단, 2026.3.31. 이전 수용 '결정' 후 2026.4.1. 이후 '개시'된 사업은 [종전 단가×160%]와 [개정 단가] 중 큰 금액을 적용한다. 단, 수용 면적 1,000㎡ 미만 지역사업에는 가산 조항을 전면 배제한다.\n[사례]\n• 갑 사업: 광역, 500㎡, 26.2.10 결정, 26.5.5 개시\n• 을 사업: 지역, 800㎡, 26.3.20 결정, 26.4.15 개시\n• 병 사업: 지역, 500㎡, 26.5.1 결정, 26.5.20 개시",
+    bogi: "ㄱ. 갑 사업의 토지수용에 적용되는 ㎡당 최종 보상단가는 320만 원이다.\nㄴ. 을 사업에 대한 담당 행정기관의 토지수용은 제1조에 따라 허용되며, 산정된 최종 보상액은 12억 원이다.\nㄷ. 병 사업이 다른 조건은 그대로 두고 광역사업으로 추진되었다면, 병 사업의 최종 보상액은 15억 원이다.",
+    choices: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄱ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 5,
+    exp: "• ㄱ(O): 갑은 3.31 이전 결정·4.1 이후 개시된 광역사업 → max(200×1.6=320, 300) = 320만 원.\n• ㄴ(O): 을은 800㎡(≥600 허용)이나 1,000㎡ 미만 지역사업이므로 가산 배제 → 개정단가 150만 × 800 = 12억 원.\n• ㄷ(O): 병이 광역사업이면 5.1 결정·5.20 개시 → 개정단가 300만 × 500 = 15억 원."
+  },
+  {
+    id: "mk-2-9", cat: "mock", sub: "2회차", source: "2027 큐나이 모의고사 2회차 9번",
+    stem: "<견해>에 따라 <사례>를 판단한 것으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "채권양도 통지 도달 전 채무자가 반대채권으로 상계를 선언했을 때 양수인에 대한 효력:\nA: 상계 의사표시가 양도 통지 도달보다 선행했다면 양도 사실 인지 여부와 무관하게 전면 유효.\nB: 통지 도달 전이라도 채무자가 양도 사실을 '안 시점' 이후 취득한 반대채권으로는 상계 불가. 알기 전 취득한 반대채권으로는 유효.\n[사례] 갑은 을에 대한 채권 X(100만)를 5/1 병에게 양도. 을은 5/2 갑에 대한 채권 Y(40만) 취득, 5/3 양도 사실 인지, 5/4 채권 Z(30만) 추가 취득. 5/5 을이 갑에게 Y+Z 상계 의사표시. 5/6 양도 통지서 도달.",
+    bogi: "ㄱ. 견해 A에 따르면, 상계 의사표시가 양도 통지의 도달보다 선행하였으므로 병은 을에게 30만 원의 지급만을 청구할 수 있다.\nㄴ. 견해 B에 따르면, 을은 채권 Z를 이용한 상계는 병에게 주장할 수 없으나, 채권 Y를 이용한 상계는 병에게 주장할 수 있다.\nㄷ. 만약 을이 양도 통지서가 도달할 때까지 채권양도 사실을 전혀 알지 못했다면, 견해 A와 견해 B 중 어느 것을 적용하든 병이 을에게 지급을 청구할 수 있는 금액은 동일하다.",
+    choices: ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 5,
+    exp: "• ㄱ(O): A에 따르면 5/5 상계 선언 < 5/6 통지 도달이므로 Y(40)+Z(30)=70만 전액 상계 → 잔액 30만.\n• ㄴ(O): B에 따르면 인지 시점(5/3) 이전 취득한 Y(5/2)는 유효, 이후 취득한 Z(5/4)는 무효.\n• ㄷ(O): 통지 도달까지 몰랐다면 B에서도 Y+Z 모두 인지 전 취득이므로 잔액 30만으로 A와 동일."
+  },
+  {
+    id: "mk-3-4", cat: "mock", sub: "3회차", source: "2027 큐나이 모의고사 3회차 4번",
+    stem: "[규정]의 적용으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "제1조 설치 주체와 관리 주체가 다를 때 배상 책임은 비용 부담 비율에 따라 분담한다.\n제2조 제3자의 전적 위법행위를 증명한 주체는 면책된다. 단, 관리 주체가 일일점검의무를 누락한 상태에서 결합된 경우 관리 주체는 면책되지 않으며 단독으로 100% 배상한다.\n제3조 총 손해액이 1,000만 원 초과이고 어느 주체도 면책되지 않은 경우, 비용 비율이 높은 주체에 +10%p, 낮은 주체에 -10%p 가중 배분한다.\n제4조 배상 신청 후 60일 경과 또는 기각 결정 시 소송 제기 가능. 그전 사망 시 배상 신청서에 연대서명한 직계가족에 한해 즉시 승계.\n<사례> 국가 A(설치, 비용 60%)와 지방정부 B(관리, 비용 40%) 시설 하자 → 갑 손해액 2,000만 원 배상 신청.",
+    bogi: "ㄱ. 하자에 대한 면책 사유가 없고 갑의 배상 신청이 50일째에 기각된 후 갑이 적법하게 소송을 제기한 경우, A의 배상 책임액은 1,400만 원, B의 배상 책임액은 600만 원이다.\nㄴ. 갑의 배상 신청 후 30일째에 어떠한 결정도 내려지지 않은 상태에서 갑이 사망한 경우, 배상 신청서에 연대서명하지 않은 직계가족 병은 즉시 소송 제기 권한을 승계할 수 없다.\nㄷ. 제3자의 전적인 위법행위로 하자가 발생하였음을 A와 B가 모두 증명하였으나 관리 주체 B가 법정 일일점검의무를 누락한 사실이 밝혀진 경우, A는 1,200만 원, B는 800만 원의 배상 책임을 부담한다.",
+    choices: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 3,
+    exp: "• ㄱ(O): 50일째 기각으로 소송 요건 충족, 면책 사유 없고 2,000만(>1,000만)이므로 제3조 적용 → A 70%(1,400만), B 30%(600만).\n• ㄴ(O): 제4조에 따라 연대서명하지 않은 직계가족은 승계 불가.\n• ㄷ(X): 제2조 2호 단서에 따라 A는 면책(0원), B가 단독 100%(2,000만 원) 배상."
+  },
+  {
+    id: "mk-3-10", cat: "mock", sub: "3회차", source: "2027 큐나이 모의고사 3회차 10번",
+    stem: "<이론>에 따라 [규정]을 <사례>에 적용한 것으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "제1조 예견 불가한 사정변경으로 계약 유지가 부당할 때 조정 요청 후 상대방이 정당한 이유 없이 거절한 경우에만 해지권 발생.\n제2조 조정 요청이 상대방의 당초 월 기대수익을 50% 초과해 감소시키는 경우 거절은 정당한 것으로 본다.\nA: 사정변경은 국가 정책·거시경제 변동에 한정(플랫폼 정책 변경 제외).\nB: 통제 밖 외부 요인이면 플랫폼 정책 변경도 사정변경에 해당.\n<사례> 갑·을 당초 월 기대수익 각 100만 원. 플랫폼 W의 노출 기준 변경으로 을 수익 급감 → 을은 갑의 월 수익이 40만 원이 되도록 조정 요청 → 갑 거절.",
+    bogi: "ㄱ. A에 따르면, 사정변경 요건이 충족되지 않으므로 을의 해지권은 발생하지 않는다.\nㄴ. W의 노출 기준 변경 대신 당사자가 예견할 수 없었던 국가의 대규모 유통 제한 정책으로 인하여 같은 정도로 수익이 급감한 을이 갑에게 동일한 조정을 요청하여 거절당했다면, A와 B 중 어느 것에 따르든 을은 계약을 해지할 수 없다.\nㄷ. B에 따르면, 갑의 거절은 정당한 이유가 없는 거절에 해당하므로 을의 해지권이 발생한다.",
+    choices: ["ㄱ", "ㄴ", "ㄱ, ㄴ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 3,
+    exp: "• ㄱ(O): A에 따르면 플랫폼 변경은 사정변경 불인정 → 해지권 미발생.\n• ㄴ(O): 갑의 수익을 100만→40만(60% 감소 > 50% 초과)으로 줄이는 조정 요청이므로 제2조상 갑의 거절은 정당 → A·B 모두 해지 불가.\n• ㄷ(X): B에서 사정변경은 인정되나 갑의 거절이 정당하므로 해지권 미발생."
+  },
+  {
+    id: "mk-4-3", cat: "mock", sub: "4회차", source: "2027 큐나이 모의고사 4회차 3번",
+    stem: "다음으로부터 추론한 것으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "원칙: 수출자 X의 덤핑으로 A국 생산자 Y에게 실질적 피해가 발생한 경우 반덤핑 관세 부과 가능.\n예외 1: Y가 우월적 시장지위를 남용해 X에게 정상가격 미만 납품을 강요한 결과라면 다른 예외·단서와 무관하게 절대 관세 부과 불가.\n예외 2(공익 면제): 관세 부과 시 A국 소비자 필수 후생이 심각하게 훼손될 우려가 있으면 미부과. 단, X의 '약탈적 의도'가 입증되면 공익 면제 상실 → 관세 부과해야 함.",
+    bogi: "ㄱ. X가 정상가격 미만으로 수출하여 Y에게 실질적 피해가 발생하였고 관세 부과 시 A국 소비자의 필수적 후생이 심각하게 훼손될 우려가 있더라도, X가 Y를 퇴출시키기 위한 약탈적 의도로 덤핑을 한 것임이 입증된다면 A국 당국은 반덤핑 관세를 부과해야 한다.\nㄴ. Y가 A국 내 우월적 시장지위를 이용하여 X에게 정상가격 미만의 납품을 강요하였음이 밝혀진 경우, 설사 X에게 A국 시장을 장기적으로 독점하려는 약탈적 의도가 동반되어 있었다 하더라도 A국 당국은 반덤핑 관세를 부과할 수 없다.\nㄷ. X가 정상가격 미만으로 A국에 수출하였으나 이로 인해 동종 물품 생산자인 Y에게 실질적 피해가 발생하지 않았다면, Y의 우월적 시장지위 남용 여부나 X의 약탈적 의도와 무관하게 A국 당국은 반덤핑 관세를 부과할 수 없다.",
+    choices: ["ㄱ", "ㄷ", "ㄱ, ㄴ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 5,
+    exp: "• ㄱ(O): 공익 면제 배제 단서(약탈적 의도 입증) 충족 → 관세 부과 의무.\n• ㄴ(O): 예외 1(제소자 Y의 강요)은 다른 예외·단서와 무관하게 절대적 부과 금지.\n• ㄷ(O): 기본 요건(Y의 실질적 피해) 자체가 결여되었으므로 부과 불가."
+  },
+  {
+    id: "mk-4-4", cat: "mock", sub: "4회차", source: "2027 큐나이 모의고사 4회차 4번",
+    stem: "다음으로부터 추론한 것으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "제1항 의료인 A는 응급환자 진료 거부 시 100% 배상. 단, [입원환자/허가병상 ≥ 1.5]이거나 가족 C의 물리적 폭행 시 전면 면책.\n제2항 (가) 병상 비율만 충족: B 50%(사전신고 시 0%). (나) 폭행만 충족: C 100%. (다) 동시 충족: 사전신고 무관하게 C 80%, B 1차 0%.\n제3항 이송 완료 시간 T>60분이면, 1차 배상자(B 또는 C) 비율에서 [(T-60)×1%p] 차감하여 B에 가산.\n<사례> B 허가병상 40, 입원환자 60. C가 A 폭행. B 사전신고 안 함. 이송 시간 110분.",
+    bogi: "ㄱ. 사례에서 B가 행정청에 사전 신고를 했었더라도, 제2항 규정에 따라 최초 확정되는 C의 배상 비율은 감경되지 않는다.\nㄴ. 사례에서 C의 폭행 사실이 없었다면, 병상 비율 기준 충족에 따라 제2항 (가)의 단서 규정이 적용되어 B의 1차 배상 비율은 0%가 된다.\nㄷ. 제3항까지의 절차가 모두 완료된 후 최종 도출되는 배상 비율은 C가 30%, B가 50%이며, A는 0%이다.",
+    choices: ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 3,
+    exp: "• ㄱ(O): 60/40=1.5 충족 + 폭행 충족 → (다) 적용, 사전신고 무관하게 C 80% 고정.\n• ㄴ(X): 폭행이 없어 (가)가 적용되더라도 사례에서 B는 '사전신고를 하지 않았으므로' 단서 미적용(B 50%).\n• ㄷ(O): 1차 C 80% / B 0% / A 0% → T=110분이므로 50%p 차감·가산 → 최종 C 30%, B 50%, A 0%."
+  },
+  {
+    id: "mk-4-bonus", cat: "mock", sub: "4회차", source: "2027 큐나이 4회차 부록 (프랑크푸르트 사례)",
+    stem: "다음으로부터 추론한 것으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
+    passage: "원칙 A: 행위자가 다르게 행동할 수 있었고, 다르게 행동했다면 결과가 발생하지 않았을 경우에 한해 도덕적 책임을 귀속한다.\n원칙 B: 대안적 가능성이 없었더라도 외부 강제 없이 온전히 자신의 내부 의도에 따라 행동했다면 책임을 묻는다.\n<실험> 갑은 건물 폭파를 계획. 을은 갑이 설치를 포기하려 할 때만 작동해 강제로 설치하게 하는 장치를 몰래 이식. 병은 감시 의무를 망각하고 잠듦. 당일 갑은 외부 간섭 없이 의도대로 설치하여 기폭됨(을의 장치 미작동).",
+    bogi: "ㄱ. A에 따르면, 갑은 다르게 행동하려 했더라도 을의 개입으로 기폭이라는 결과를 피할 수 없었으므로 도덕적 책임을 지지 않는다.\nㄴ. B에 따르면, 갑은 결과 회피 가능성이 없었더라도 실제 과정에서 외부 강제 없이 자신의 내부 의도에 따라 행동했으므로 책임을 진다.\nㄷ. 만약 을의 장치가 없었다고 가정할 때, 당일 갑이 의도대로 폭발물을 설치해 기폭되었다면, 갑이 다르게 행동했을 경우 병의 임무 망각 상태와 무관하게 기폭을 피할 수 있었으므로 A에 따라 도덕적 책임을 진다.",
+    choices: ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"],
+    ans: 5,
+    exp: "• ㄱ(O): 갑이 설치를 포기했더라도 을의 장치로 기폭은 피할 수 없었으므로 A의 조건 미충족 → 면책.\n• ㄴ(O): 실제 과정에서 외부 강제 없이 자발적 의도로 설치했으므로 B에 따라 책임 있음.\n• ㄷ(O): 을의 장치가 없다면 갑이 설치를 포기했을 때 병이 잠들었더라도 기폭 자체가 발생하지 않으므로 A에 따라 책임 있음."
+  }
+];
+
+// Official LEET Answer Keys (홀수형 기준, 업로드된 정답표 기반)
+const OMR_KEYS = {
+  "2027": {
+    eoneo: [5,4,4,3,3,4,2,1,1,2, 3,2,3,3,5,2,5,3,4,2, 2,1,5,4,2,3,4,3,1,4],
+    churi: [5,4,3,4,5,1,1,2,3,1, 2,3,5,5,1,2,3,3,5,2, 2,1,5,4,1,1,2,3,1,4, 3,3,2,4,3,3,3,1,4,1]
+  },
+  "2026": {
+    churi: [2,3,2,5,3,2,1,4,5,2, 1,3,1,5,1,3,5,1,2,3, 1,1,5,2,4,4,3,3,2,2, 1,4,4,3,2,5,5,3,5,4]
+  },
+  "2025": {
+    churi: [1,1,5,3,1,5,2,5,3,3, 4,3,4,2,2,2,4,4,5,4, 2,2,5,2,1,1,4,3,1,1, 4,5,1,4,4,2,3,3,3,1]
+  },
+  "2024": {
+    churi: [4,3,2,3,3,3,5,3,4,4, 3,2,1,1,5,3,2,5,5,1, 2,2,1,1,4,4,2,3,5,1, 1,5,5,4,1,2,4,3,5,3]
+  },
+  "2023": {
+    churi: [1,5,4,2,2,5,2,4,2,4, 3,1,3,1,4,1,3,2,3,3, 2,3,5,4,1,1,2,1,1,5, 5,5,2,2,4,4,2,4,1,3]
+  },
+  "2022": {
+    churi: [1,2,2,4,1,1,4,2,1,5, 2,3,3,5,4,4,5,1,5,2, 3,4,4,1,3,2,3,2,3,2, 2,2,4,3,5,1,5,3,1,3]
+  },
+  "2021": {
+    churi: [3,2,3,3,4,5,2,4,1,5, 4,5,3,1,4,2,3,2,2,1, 1,3,5,2,5,1,3,4,4,3, 4,5,5,5,3,2,2,1,2,2]
+  },
+  "2020": {
+    churi: [3,2,4,3,3,3,5,2,4,1, 3,5,5,2,2,2,3,5,1,5, 5,1,1,3,4,3,5,4,2,4, 4,3,4,1,5,2,1,5,1,2]
+  },
+  "2019": {
+    churi: [2,1,1,4,5,3,3,2,4,3, 3,3,1,5,4,1,1,1,4,4, 2,3,4,5,5,4,1,4,3,5, 5,3,2,3,5,2,4,3,4,5]
+  },
+  "2018": {
+    churi: [5,2,5,1,3,4,1,4,4,4, 1,5,3,1,1,4,3,5,2,2, 1,5,4,4,2,5,3,5,2,2, 3,3,3,2,3]
+  },
+  "2017": {
+    churi: [4,2,1,4,1,4,4,4,4,4, 5,3,2,1,3,3,1,3,1,2, 5,2,3,5,5,3,3,3,3,5, 5,4,2,2,1]
+  },
+  "2016": {
+    churi: [2,5,4,3,3,3,4,1,1,3, 4,5,3,2,5,4,5,5,3,3, 4,5,4,1,2,3,3,3,5,2, 3,3,1,3,3]
+  },
+  "2015": {
+    churi: [3,4,2,3,5,2,5,2,3,1, 2,4,4,1,5,4,1,3,3,4, 3,3,4,1,1,2,5,4,4,5, 2,3,5,3,1]
+  },
+  "2014": {
+    churi: [1,4,1,2,2,2,4,2,2,4, 5,3,1,4,3,1,4,5,3,2, 5,5,4,3,4,5,1,5,4,4, 3,1,3,3,4]
+  },
+  "2013": {
+    churi: [1,4,3,5,3,2,4,3,4,4, 5,1,3,3,1,3,3,5,1,3, 4,5,5,2,3,2,2,5,2,4, 1,4,5,2,1]
+  },
+  "2012": {
+    churi: [4,5,3,5,4,3,2,2,5,3, 5,1,4,4,4,5,5,3,2,2, 1,1,3,3,5,3,2,2,1,2, 4,5,5,5,1]
+  },
+  "2011": {
+    churi: [4,2,5,4,1,4,1,2,2,5, 4,2,1,4,3,4,2,5,5,3, 1,5,1,3,5,3,3,5,3,5, 4,4,3,1,5]
+  },
+  "2010": {
+    churi: [2,2,5,2,3,3,5,3,1,5, 3,5,4,1,5,4,1,3,4,5, 5,4,3,2,5,1,4,3,1,4, 2,2,3,2,2]
+  },
+  "2009": {
+    eoneo: [3,4,2,5,3,1,2,3,4,4, 5,5,4,1,5,4,2,3,5,1, 2,3,3,2,3,1,4,5,1,2, 3,2,3,1,4,4,5,5,3,1],
+    churi: [4,1,5,1,2,2,1,4,2,2, 5,4,3,5,5,3,3,1,3,2, 4,3,4,1,3,5,2,3,3,3, 4,4,3,3,2,5,5,2,4,4]
+  },
+  "2009예비": {
+    churi: [2,4,3,4,1,3,4,2,4,5, 5,1,5,5,4,2,5,5,3,5, 3,2,2,1,1,1,3,5,3,3, 4,4,4,1,4,3,3,2,1,1]
+  }
+};
+
+const DAILY_TASKS = [
+  "논개매 1개 테마 개념 + 예제 풀기",
+  "강약매 강화·약화 핵심 기출 2문항 분석",
+  "언어이해 지문 1세트 앵커 서술어 구조화",
+  "오답노트 1줄 논리 회고 작성"
+];
+
+// ================= STATE =================
+const STORAGE_KEY = "leet_master_state_v1";
+let state = {
+  xp: 0,
+  solved: {},      // qid -> { choice, correct }
+  wrong: {},       // qid -> { memo, ts }
+  roadmap: {},     // idx -> [r1, r2, r3]
+  daily: {},       // idx -> bool
+  omr: {}          // "2027-churi" -> { 1: 5, ... }
+};
+
+let currentNongaeTopic = "T0";
+let currentGangyakTopic = "1강";
+let currentGichulFilter = "전체";
+let currentMockRound = "1회차";
+let currentWrongFilter = "all";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+  } catch(e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+  updateHeaderAndHome();
+}
+
+// ================= NAVIGATION =================
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('tab-' + tabId);
+  if (panel) panel.classList.add('active');
+  const btn = document.querySelector('.nav-btn[data-tab="' + tabId + '"]');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (tabId === 'wrong') renderWrongList();
+}
+
+// ================= HEADER & HOME =================
+function updateHeaderAndHome() {
+  // D-Day to 2027-07-18
+  const target = new Date('2027-07-18T00:00:00+09:00');
+  const now = new Date();
+  const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+  document.getElementById('hdr-dday').textContent = diff > 0 ? ('D-' + diff) : (diff === 0 ? 'D-Day' : 'D+' + Math.abs(diff));
+  document.getElementById('hdr-xp').textContent = state.xp;
+
+  const totalQ = QUESTIONS.length;
+  const solvedQ = Object.keys(state.solved).length;
+  const pct = totalQ ? Math.round((solvedQ / totalQ) * 100) : 0;
+  document.getElementById('home-progress-bar').style.width = pct + '%';
+  document.getElementById('home-progress-txt').textContent = solvedQ + ' / ' + totalQ + ' 완료 (' + pct + '%)';
+
+  const wrongCnt = Object.keys(state.wrong).length;
+  const badge = document.getElementById('nav-wrong-badge');
+  badge.textContent = wrongCnt;
+  badge.classList.toggle('show', wrongCnt > 0);
+  document.getElementById('wrong-count-tag').textContent = wrongCnt + '문항';
+}
+
+function renderDaily() {
+  const el = document.getElementById('daily-list');
+  el.innerHTML = DAILY_TASKS.map((t, i) => {
+    const done = !!state.daily[i];
+    return `<div class="roadmap-item">
+      <span style="${done ? 'text-decoration:line-through; color:var(--muted);' : 'font-weight:700;'}">${t}</span>
+      <button class="round-btn ${done ? 'done' : ''}" onclick="toggleDaily(${i})">${done ? '✓' : ''}</button>
+    </div>`;
+  }).join('');
+}
+function toggleDaily(i) {
+  state.daily[i] = !state.daily[i];
+  if (state.daily[i]) state.xp += 15;
+  saveState();
+  renderDaily();
+}
+function resetDaily() {
+  state.daily = {};
+  saveState();
+  renderDaily();
+}
+
+// ================= QUESTION CARD RENDERER =================
+function renderQuestionCard(q) {
+  const rec = state.solved[q.id];
+  const nums = ['①','②','③','④','⑤'];
+  let choicesHtml = q.choices.map((c, idx) => {
+    const n = idx + 1;
+    let cls = '';
+    if (rec) {
+      if (n === q.ans) cls = 'correct';
+      else if (n === rec.choice) cls = 'wrong';
+    }
+    return `<button class="choice-btn ${cls}" onclick="answerQuestion('${q.id}', ${n})">
+      <span class="choice-num">${n}</span>
+      <span>${c}</span>
+    </button>`;
+  }).join('');
+
+  let expHtml = '';
+  if (rec) {
+    const isOk = rec.correct;
+    expHtml = `<div class="explain-box ${isOk ? '' : 'wrong-exp'}">
+      <div style="font-weight:800; margin-bottom:6px;">
+        ${isOk ? '정답입니다! (+20 XP)' : '오답입니다 · 정답: ' + nums[q.ans - 1] + ' (오답노트에 자동 저장됨)'}
+      </div>
+      <div>${q.exp}</div>
+      <div style="margin-top:10px; display:flex; gap:8px;">
+        <button class="btn btn-sm btn-ghost" onclick="retryQuestion('${q.id}')">다시 풀기</button>
+        ${!isOk ? `<button class="btn btn-sm btn-blue" onclick="switchTab('wrong')">오답노트 보기</button>` : ''}
+      </div>
+    </div>`;
+  }
+
+  return `<div class="card" id="card-${q.id}">
+    <div class="q-meta">
+      <span class="tag">${q.source}</span>
+      <span class="tag green">${q.sub}</span>
+      ${rec ? (rec.correct ? '<span class="tag green">✓ 완료</span>' : '<span class="tag red">오답</span>') : ''}
+    </div>
+    <p class="q-stem">${q.stem}</p>
+    <div class="passage-box">${q.passage}</div>
+    ${q.bogi ? `<div class="bogi-box"><div class="bogi-title">&lt;보 기&gt;</div>${q.bogi}</div>` : ''}
+    <div class="choice-list">${choicesHtml}</div>
+    ${expHtml}
+  </div>`;
+}
+
+function answerQuestion(qid, choice) {
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const firstTime = !state.solved[qid];
+  const isOk = (choice === q.ans);
+  state.solved[qid] = { choice, correct: isOk };
+  if (isOk && firstTime) state.xp += 20;
+  if (!isOk) {
+    if (!state.wrong[qid]) state.wrong[qid] = { memo: '', ts: Date.now() };
+  }
+  saveState();
+  refreshActiveViews();
+}
+
+function retryQuestion(qid) {
+  delete state.solved[qid];
+  saveState();
+  refreshActiveViews();
+}
+
+function refreshActiveViews() {
+  renderNongaeQuestions();
+  renderGangyakQuestions();
+  renderGichulQuestions();
+  renderMockQuestions();
+  renderWrongList();
+}
+
+// ================= 논개매 =================
+function setNongaeView(mode, btn) {
+  document.querySelectorAll('#nongae-subtabs .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('nongae-quiz-view').style.display = mode === 'quiz' ? 'block' : 'none';
+  document.getElementById('nongae-roadmap-view').style.display = mode === 'roadmap' ? 'block' : 'none';
+}
+
+function renderNongaeChips() {
+  const keys = Object.keys(NONGAE_CONCEPTS);
+  document.getElementById('nongae-topic-chips').innerHTML = keys.map(k =>
+    `<button class="chip green ${k === currentNongaeTopic ? 'active' : ''}" onclick="selectNongaeTopic('${k}')">${k}</button>`
+  ).join('');
+}
+
+function selectNongaeTopic(k) {
+  currentNongaeTopic = k;
+  renderNongaeChips();
+  renderNongaeQuestions();
+}
+
+function renderNongaeQuestions() {
+  const c = NONGAE_CONCEPTS[currentNongaeTopic];
+  document.getElementById('nongae-concept-area').innerHTML = `
+    <div class="concept-box">
+      <div style="font-weight:800; font-size:15px; color:#5B21B6; margin-bottom:6px;">${c.title}</div>
+      <div>${c.summary}</div>
+    </div>`;
+  const list = QUESTIONS.filter(q => q.cat === 'nongae' && q.sub === currentNongaeTopic);
+  document.getElementById('nongae-questions-area').innerHTML = list.map(renderQuestionCard).join('');
+}
+
+function renderRoadmap() {
+  let doneCnt = 0;
+  const total = NONGAE_ROADMAP.length * 3;
+  const html = NONGAE_ROADMAP.map((title, idx) => {
+    const arr = state.roadmap[idx] || [false, false, false];
+    arr.forEach(v => { if (v) doneCnt++; });
+    return `<div class="roadmap-item">
+      <span style="font-weight:700;">${title}</span>
+      <div class="round-checks">
+        ${[0,1,2].map(r => `<button class="round-btn ${arr[r] ? 'done' : ''}" onclick="toggleRoadmap(${idx},${r})">${r+1}회</button>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('roadmap-list').innerHTML = html;
+  document.getElementById('roadmap-stat').textContent = Math.round((doneCnt / total) * 100) + '%';
+}
+
+function toggleRoadmap(idx, r) {
+  if (!state.roadmap[idx]) state.roadmap[idx] = [false, false, false];
+  state.roadmap[idx][r] = !state.roadmap[idx][r];
+  if (state.roadmap[idx][r]) state.xp += 10;
+  saveState();
+  renderRoadmap();
+}
+
+// ================= 강약매 =================
+function renderGangyakChips() {
+  const keys = Object.keys(GANGYAK_CONCEPTS);
+  document.getElementById('gangyak-topic-chips').innerHTML = keys.map(k =>
+    `<button class="chip ${k === currentGangyakTopic ? 'active' : ''}" onclick="selectGangyakTopic('${k}')">${k}</button>`
+  ).join('');
+}
+function selectGangyakTopic(k) {
+  currentGangyakTopic = k;
+  renderGangyakChips();
+  renderGangyakQuestions();
+}
+function renderGangyakQuestions() {
+  const c = GANGYAK_CONCEPTS[currentGangyakTopic];
+  document.getElementById('gangyak-concept-area').innerHTML = `
+    <div class="concept-box" style="background:#EFF6FF; border-color:#BFDBFE;">
+      <div style="font-weight:800; font-size:15px; color:#1E40AF; margin-bottom:6px;">${c.title}</div>
+      <div>${c.summary}</div>
+    </div>`;
+  const list = QUESTIONS.filter(q => q.cat === 'gangyak' && q.sub === currentGangyakTopic);
+  document.getElementById('gangyak-questions-area').innerHTML = list.map(renderQuestionCard).join('');
+}
+
+// ================= 기출 & OMR =================
+function setGichulView(mode, btn) {
+  btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('gichul-solve-view').style.display = mode === 'solve' ? 'block' : 'none';
+  document.getElementById('gichul-omr-view').style.display = mode === 'omr' ? 'block' : 'none';
+  if (mode === 'omr') renderOMR();
+}
+
+function renderGichulChips() {
+  const filters = ["전체", "언어이해", "추리논증"];
+  document.getElementById('gichul-filter-chips').innerHTML = filters.map(f =>
+    `<button class="chip purple ${f === currentGichulFilter ? 'active' : ''}" onclick="selectGichulFilter('${f}')">${f}</button>`
+  ).join('');
+}
+function selectGichulFilter(f) {
+  currentGichulFilter = f;
+  renderGichulChips();
+  renderGichulQuestions();
+}
+function renderGichulQuestions() {
+  const list = QUESTIONS.filter(q => q.cat === 'gichul' && (currentGichulFilter === '전체' || q.sub === currentGichulFilter));
+  document.getElementById('gichul-questions-area').innerHTML = list.map(renderQuestionCard).join('');
+}
+
+function initOMRSelectors() {
+  const yearSel = document.getElementById('omr-year');
+  const years = Object.keys(OMR_KEYS);
+  yearSel.innerHTML = years.map(y => `<option value="${y}">${y}학년도</option>`).join('');
+}
+
+function renderOMR() {
+  const yr = document.getElementById('omr-year').value;
+  const subj = document.getElementById('omr-subj').value;
+  const keyArr = (OMR_KEYS[yr] && OMR_KEYS[yr][subj]) ? OMR_KEYS[yr][subj] : null;
+  const omrKey = yr + '-' + subj;
+  const userAns = state.omr[omrKey] || {};
+  const listEl = document.getElementById('omr-list');
+  document.getElementById('omr-result-banner').style.display = 'none';
+
+  if (!keyArr) {
+    document.getElementById('omr-score-badge').textContent = '정답 미수록';
+    listEl.innerHTML = `<div style="padding:20px; text-align:center; color:var(--muted); font-size:13px;">
+      ${yr}학년도 ${subj === 'eoneo' ? '언어이해' : '추리논증'} 정답표는 2027·2009 언어이해 및 2009예비~2027 추리논증 전체가 기본 탑재되어 있습니다.
+    </div>`;
+    return;
+  }
+
+  document.getElementById('omr-score-badge').textContent = keyArr.length + '문항';
+  listEl.innerHTML = keyArr.map((_, idx) => {
+    const qNo = idx + 1;
+    const picked = userAns[qNo] || 0;
+    return `<div class="omr-row" id="omr-row-${qNo}">
+      <span class="omr-num">${qNo}번</span>
+      <div class="omr-bubbles">
+        ${[1,2,3,4,5].map(n => `<button class="bubble ${picked === n ? 'picked' : ''}" onclick="pickOMR('${omrKey}', ${qNo}, ${n})">${n}</button>`).join('')}
+      </div>
+      <span class="omr-status" id="omr-st-${qNo}"></span>
+    </div>`;
+  }).join('');
+}
+
+function pickOMR(omrKey, qNo, n) {
+  if (!state.omr[omrKey]) state.omr[omrKey] = {};
+  state.omr[omrKey][qNo] = n;
+  saveState();
+  const row = document.getElementById('omr-row-' + qNo);
+  if (row) {
+    row.querySelectorAll('.bubble').forEach((b, i) => {
+      b.classList.remove('picked', 'ans-ok', 'ans-bad', 'ans-key');
+      if (i + 1 === n) b.classList.add('picked');
+    });
+  }
+}
+
+function gradeOMR() {
+  const yr = document.getElementById('omr-year').value;
+  const subj = document.getElementById('omr-subj').value;
+  const keyArr = (OMR_KEYS[yr] && OMR_KEYS[yr][subj]) ? OMR_KEYS[yr][subj] : null;
+  if (!keyArr) return;
+  const omrKey = yr + '-' + subj;
+  const userAns = state.omr[omrKey] || {};
+  let ok = 0, wrongNos = [];
+
+  keyArr.forEach((ans, idx) => {
+    const qNo = idx + 1;
+    const picked = userAns[qNo] || 0;
+    const row = document.getElementById('omr-row-' + qNo);
+    const st = document.getElementById('omr-st-' + qNo);
+    if (!row) return;
+    const bubbles = row.querySelectorAll('.bubble');
+    bubbles.forEach((b, i) => {
+      const n = i + 1;
+      b.classList.remove('picked', 'ans-ok', 'ans-bad', 'ans-key');
+      if (n === picked && n === ans) b.classList.add('ans-ok');
+      else if (n === picked && n !== ans) b.classList.add('ans-bad');
+      else if (n === ans) b.classList.add('ans-key');
+    });
+    if (picked === ans) {
+      ok++;
+      st.innerHTML = '<span style="color:var(--green-dark)">O</span>';
+    } else {
+      wrongNos.push(qNo);
+      st.innerHTML = '<span style="color:var(--red-dark)">X (' + ans + ')</span>';
+    }
+  });
+
+  const banner = document.getElementById('omr-result-banner');
+  banner.style.display = 'block';
+  banner.innerHTML = `<div class="explain-box" style="margin-top:0;">
+    <strong>${yr}학년도 ${subj === 'eoneo' ? '언어이해' : '추리논증'} 채점 결과: ${ok} / ${keyArr.length}개 (${Math.round(ok/keyArr.length*100)}%)</strong>
+    ${wrongNos.length ? '\n틀린 문항: ' + wrongNos.join(', ') + '번' : '\n전 문항 정답입니다!'}
+  </div>`;
+  document.getElementById('omr-score-badge').textContent = ok + '/' + keyArr.length;
+}
+
+function clearOMR() {
+  const yr = document.getElementById('omr-year').value;
+  const subj = document.getElementById('omr-subj').value;
+  delete state.omr[yr + '-' + subj];
+  saveState();
+  renderOMR();
+}
+
+// ================= 모의고사 =================
+function renderMockChips() {
+  const rounds = ["1회차", "2회차", "3회차", "4회차"];
+  document.getElementById('mock-round-chips').innerHTML = rounds.map(r =>
+    `<button class="chip ${r === currentMockRound ? 'active' : ''}" onclick="selectMockRound('${r}')">2027 큐나이 ${r}</button>`
+  ).join('');
+}
+function selectMockRound(r) {
+  currentMockRound = r;
+  renderMockChips();
+  renderMockQuestions();
+}
+function renderMockQuestions() {
+  const list = QUESTIONS.filter(q => q.cat === 'mock' && q.sub === currentMockRound);
+  document.getElementById('mock-questions-area').innerHTML = list.map(renderQuestionCard).join('');
+}
+
+// ================= 오답노트 =================
+function filterWrong(cat, btn) {
+  currentWrongFilter = cat;
+  document.querySelectorAll('#wrong-filter-chips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderWrongList();
+}
+
+function renderWrongList() {
+  const ids = Object.keys(state.wrong);
+  const el = document.getElementById('wrong-list');
+  const filtered = ids.map(id => QUESTIONS.find(q => q.id === id))
+    .filter(q => q && (currentWrongFilter === 'all' || q.cat === currentWrongFilter));
+
+  if (!filtered.length) {
+    el.innerHTML = `<div style="padding:28px 12px; text-align:center; color:var(--muted); font-size:14px;">
+      저장된 오답이 없습니다. 문제를 풀다 틀리면 이곳에 자동으로 모입니다.
+    </div>`;
+    return;
+  }
+
+  const nums = ['①','②','③','④','⑤'];
+  el.innerHTML = filtered.map(q => {
+    const w = state.wrong[q.id];
+    return `<div class="card" style="border-color:#FECACA;">
+      <div class="q-meta">
+        <span class="tag red">${q.source}</span>
+        <span class="tag">정답 ${nums[q.ans-1]}</span>
+      </div>
+      <p class="q-stem" style="font-size:14px;">${q.stem}</p>
+      <div class="explain-box" style="margin-top:8px; margin-bottom:10px;">${q.exp}</div>
+      <textarea placeholder="오답 회고 메모 (놓친 조건, 앵커 서술어, 함정 선지 등)..." oninput="saveWrongMemo('${q.id}', this.value)">${w.memo || ''}</textarea>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn btn-sm btn-green" onclick="removeWrong('${q.id}')">완전 이해 (삭제)</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function saveWrongMemo(qid, val) {
+  if (state.wrong[qid]) {
+    state.wrong[qid].memo = val;
+    saveState();
+  }
+}
+function removeWrong(qid) {
+  delete state.wrong[qid];
+  saveState();
+  renderWrongList();
+}
+
+// ================= BACKUP =================
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'leet_master_backup.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+function importBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      state = Object.assign(state, parsed);
+      saveState();
+      renderDaily();
+      renderRoadmap();
+      refreshActiveViews();
+      alert('백업 복원이 완료되었습니다.');
+    } catch(err) {
+      alert('올바른 JSON 파일이 아닙니다.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+// ================= INIT =================
+loadState();
+initOMRSelectors();
+renderDaily();
+renderNongaeChips();
+renderNongaeQuestions();
+renderRoadmap();
+renderGangyakChips();
+renderGangyakQuestions();
+renderGichulChips();
+renderGichulQuestions();
+renderMockChips();
+renderMockQuestions();
+updateHeaderAndHome();
+</script>
+</body>
+</html>
