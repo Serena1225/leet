@@ -894,6 +894,205 @@
     color: var(--teal-dark);
   }
 
+
+  /* ===== Distinct Visual Boxes: 발문 / 제시문 / 보기 / 선지 ===== */
+  .q-block {
+    border-radius: 13px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    word-break: keep-all;
+  }
+  .q-block-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    letter-spacing: -0.2px;
+  }
+
+  /* 1) 발문 박스 (진한 네이비 보더 + 연한 블루 틴트) */
+  .q-stem-card {
+    background: #F0F5FC;
+    border: 1.5px solid #BFDBFE;
+    border-left: 5px solid #1E3A5F;
+    color: #0F172A;
+  }
+  .q-stem-card .q-block-label {
+    background: #1E3A5F;
+    color: #FFFFFF;
+  }
+  .q-stem-text {
+    font-size: calc(15.5px * var(--font-scale));
+    font-weight: 800;
+    line-height: 1.58;
+    white-space: pre-wrap;
+  }
+
+  /* 2) 제시문 / 지문 박스 (깔끔한 쿨그레이 페이퍼) */
+  .q-passage-card {
+    background: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+    border-left: 5px solid #475569;
+    color: #1E293B;
+  }
+  .q-passage-card .q-block-label {
+    background: #475569;
+    color: #FFFFFF;
+  }
+  .q-passage-text {
+    font-size: calc(14.8px * var(--font-scale));
+    line-height: 1.82;
+    white-space: pre-wrap;
+    max-height: 460px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 3) <보기> 박스 (따뜻한 앰버/아이보리 틴트) */
+  .q-bogi-card {
+    background: #FFFBEB;
+    border: 1.5px solid #FCD34D;
+    border-left: 5px solid #D97706;
+    color: #1E293B;
+  }
+  .q-bogi-card .q-block-label {
+    background: #D97706;
+    color: #FFFFFF;
+  }
+  .q-bogi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .q-bogi-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: calc(14.4px * var(--font-scale));
+    line-height: 1.72;
+  }
+  .q-bogi-badge {
+    flex: 0 0 auto;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #FEF3C7;
+    border: 1px solid #F59E0B;
+    color: #92400E;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .q-bogi-raw {
+    font-size: calc(14.4px * var(--font-scale));
+    line-height: 1.74;
+    white-space: pre-wrap;
+  }
+
+  /* 4) 선지 박스 (각 선지별 개별 클릭 카드) */
+  .q-choices-wrap {
+    background: #FFFFFF;
+    border: 1.5px solid #99F6E4;
+    border-left: 5px solid #0F766E;
+    border-radius: 13px;
+    padding: 14px 14px 10px 14px;
+    margin-bottom: 12px;
+  }
+  .q-choices-wrap .q-block-label {
+    background: #0F766E;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+  }
+  .q-choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .q-choice-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #1E293B;
+    font-family: inherit;
+    font-size: calc(14.3px * var(--font-scale));
+    line-height: 1.64;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background 0.12s ease, transform 0.08s ease;
+    word-break: keep-all;
+  }
+  .q-choice-btn:hover {
+    border-color: #0F766E;
+    background: #F0FDFA;
+  }
+  .q-choice-btn:active {
+    transform: translateY(1px);
+  }
+  .q-choice-num {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1.5px solid #94A3B8;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .q-choice-btn.picked {
+    background: #EFF6FF;
+    border-color: #2563EB;
+  }
+  .q-choice-btn.picked .q-choice-num {
+    background: #2563EB;
+    border-color: #2563EB;
+    color: #FFFFFF;
+  }
+  .q-choice-btn.ok {
+    background: #ECFDF5;
+    border-color: #10B981;
+  }
+  .q-choice-btn.ok .q-choice-num {
+    background: #0F766E;
+    border-color: #0F766E;
+    color: #FFFFFF;
+  }
+  .q-choice-btn.bad {
+    background: #FEF2F2;
+    border-color: #EF4444;
+  }
+  .q-choice-btn.bad .q-choice-num {
+    background: #DC2626;
+    border-color: #DC2626;
+    color: #FFFFFF;
+  }
+  .q-choice-btn.key {
+    background: #F0FDFA;
+    border-color: #0F766E;
+    box-shadow: 0 0 0 2px #CCFBF1;
+  }
+  .q-choice-btn.key .q-choice-num {
+    background: #FFFFFF;
+    border-color: #0F766E;
+    color: #0F766E;
+  }
+
 </style>
 </head>
 <body>
@@ -1252,6 +1451,115 @@ function splitStructuredQuestion(rawText) {
   return { stem, passage, bogi, bogiItems, choices, choicesRaw };
 }
 
+
+function renderStructuredBoxes(rawText, opts) {
+  opts = opts || {};
+  const parsed = splitStructuredQuestion(rawText);
+  const rec = opts.rec || null; // { c: chosenNum, ok: bool } or { choice: chosenNum, ok: bool }
+  const pickedNum = rec ? (rec.c || rec.choice || 0) : 0;
+  const ans = opts.ans || 0;
+  const onPick = opts.onPick || ''; // e.g. "answerGichul" or "answerManual('ng', "
+  const externalPassage = opts.externalPassage || '';
+  const showPassage = opts.showPassage !== false;
+  const togglePassageFn = opts.togglePassageFn || '';
+
+  // Also detect if bogi header is missing '<' (e.g. "보 기>")
+  let passageText = parsed.passage;
+  let bogiText = parsed.bogi;
+  let bogiItems = parsed.bogiItems;
+
+  if (!bogiText && passageText) {
+    const altBogi = passageText.match(/(?:^|\n)\s*[-–—]?\s*(?:<\s*보\s*기\s*>|보\s*기\s*>)\s*(?:\n|$)/);
+    if (altBogi) {
+      bogiText = passageText.slice(altBogi.index).trim();
+      passageText = passageText.slice(0, altBogi.index).trim();
+    }
+  }
+
+  let out = '';
+
+  // 1) 발문 박스
+  if (parsed.stem) {
+    out += `<div class="q-block q-stem-card">
+      <div class="q-block-label">❓ 발문</div>
+      <div class="q-stem-text">${esc(parsed.stem)}</div>
+    </div>`;
+  }
+
+  // 2) 외부 지문 (언어이해 / 특강 등 별도 지문이 있는 경우)
+  if (externalPassage) {
+    out += `<div class="q-block q-passage-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:${showPassage ? '8px' : '0'};">
+        <div class="q-block-label" style="margin-bottom:0;">📄 지문</div>
+        ${togglePassageFn ? `<button class="btn btn-sm btn-ghost" onclick="${togglePassageFn}">${showPassage ? '지문 접기 ▲' : '지문 펼치기 ▼'}</button>` : ''}
+      </div>
+      ${showPassage ? `<div class="q-passage-text">${esc(externalPassage)}</div>` : ''}
+    </div>`;
+  }
+
+  // 3) 문항 내 제시문 박스 (추리논증 / 모의고사 / 논개매·강약매 / <상황> 등)
+  if (passageText && passageText.length > 0) {
+    const label = externalPassage ? '📌 제시 자료 · 조건' : '📄 제시문';
+    const isCollapsible = !externalPassage && togglePassageFn && passageText.length > 80;
+    out += `<div class="q-block q-passage-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:${(!isCollapsible || showPassage) ? '8px' : '0'};">
+        <div class="q-block-label" style="margin-bottom:0;">${label}</div>
+        ${isCollapsible ? `<button class="btn btn-sm btn-ghost" onclick="${togglePassageFn}">${showPassage ? '지문 접기 ▲' : '지문 펼치기 ▼'}</button>` : ''}
+      </div>
+      ${(!isCollapsible || showPassage) ? `<div class="q-passage-text">${esc(passageText)}</div>` : ''}
+    </div>`;
+  }
+
+  // 4) <보기> 박스
+  if (bogiText) {
+    const cleanBogiBody = bogiText.replace(/^[-–—\s]*(?:<\s*보\s*기\s*>|보\s*기\s*>)[-–—\s]*/m, '').trim();
+    let innerBogi = '';
+    if (bogiItems && bogiItems.length > 0) {
+      innerBogi = `<div class="q-bogi-list">` + bogiItems.map(it =>
+        `<div class="q-bogi-item"><span class="q-bogi-badge">${esc(it.label)}</span><span>${esc(it.text)}</span></div>`
+      ).join('') + `</div>`;
+    } else {
+      innerBogi = `<div class="q-bogi-raw">${esc(cleanBogiBody)}</div>`;
+    }
+    out += `<div class="q-block q-bogi-card">
+      <div class="q-block-label">🔎 &lt;보기&gt;</div>
+      ${innerBogi}
+    </div>`;
+  }
+
+  // 5) 선지 카드 박스 (클릭해서 바로 답 선택 가능!)
+  if (parsed.choices && parsed.choices.length > 0) {
+    const choiceBtns = parsed.choices.map(ch => {
+      let cls = '';
+      if (pickedNum > 0) {
+        if (ans > 0) {
+          if (ch.num === pickedNum && ch.num === ans) cls = 'ok';
+          else if (ch.num === pickedNum && ch.num !== ans) cls = 'bad';
+          else if (ch.num === ans) cls = 'key';
+        } else if (ch.num === pickedNum) {
+          cls = 'picked';
+        }
+      }
+      const clickAttr = onPick ? `onclick="${onPick}(${ch.num})"` : '';
+      return `<button type="button" class="q-choice-btn ${cls}" ${clickAttr}>
+        <span class="q-choice-num">${ch.num}</span>
+        <span>${esc(ch.text)}</span>
+      </button>`;
+    }).join('');
+    out += `<div class="q-choices-wrap">
+      <div class="q-block-label">✅ 선지 (눌러서 바로 정답 선택)</div>
+      <div class="q-choice-list">${choiceBtns}</div>
+    </div>`;
+  } else if (parsed.choicesRaw) {
+    out += `<div class="q-choices-wrap">
+      <div class="q-block-label">✅ 선지</div>
+      <div class="q-bogi-raw">${esc(parsed.choicesRaw)}</div>
+    </div>`;
+  }
+
+  return out;
+}
+
 function detectQuestionType(stem) {
   if (/일치하지\s*않|부합하지\s*않|적절하지\s*않|옳지\s*않|거리\s*가\s*먼|볼\s*수\s*없/.test(stem)) {
     return { type: "부정형 (불일치·부적절)", guide: "지문의 핵심 진술과 상충하거나, 조건·주체·인과 방향이 뒤바뀐 오답 선지 1개를 찾아내는 문항입니다." };
@@ -1565,6 +1873,8 @@ function bookmarkManualWrong(kind) {
   renderManualDetail(kind);
 }
 
+function pickManualNG(n) { answerManual('ng', n); }
+function pickManualGY(n) { answerManual('gy', n); }
 function renderManualDetail(kind) {
   const st = manualState[kind];
   const ch = DB[kind][st.chapIdx];
@@ -1610,7 +1920,11 @@ function renderManualDetail(kind) {
     <button class="btn btn-sm btn-ghost" onclick="bookmarkManualWrong('${kind}')">${state.wrong[qid] ? '오답노트 저장됨' : '오답노트에 담기'}</button>
   </div>`;
 
-  html += `<div class="full-text-box">${esc(prob.t)}</div>`;
+  html += renderStructuredBoxes(prob.t, {
+    rec,
+    ans: prob.a || 0,
+    onPick: kind === 'ng' ? 'pickManualNG' : 'pickManualGY'
+  });
 
   html += `<div class="ans-bar">
     <div class="ans-btns">` + [1,2,3,4,5].map(n => {
@@ -1808,27 +2122,23 @@ function renderGichulQuestion() {
   if (gcState.subj === 'eoneo') {
     const pText = (q.pid >= 0) ? raw.P[q.pid] : '';
     fullPassageForAnalysis = pText || parsed.passage;
-    if (pText) {
-      html += `<div style="margin-bottom:8px;">
-        <button class="btn btn-sm btn-ghost" onclick="toggleGichulPassage()">${gcState.showPassage ? '지문 접기' : '지문 전문 펼치기'}</button>
-      </div>`;
-      if (gcState.showPassage) html += `<div class="passage-panel">${esc(pText)}</div>`;
-    }
-    html += `<div class="full-text-box">${esc(q.t)}</div>`;
+    html += renderStructuredBoxes(q.t, {
+      rec,
+      ans,
+      onPick: 'answerGichul',
+      externalPassage: pText,
+      showPassage: gcState.showPassage,
+      togglePassageFn: 'toggleGichulPassage()'
+    });
   } else {
-    // 추리논증: 발문 + 접고 펼칠 수 있는 지문 전문 + <보기> + 선지
     fullPassageForAnalysis = parsed.passage;
-    if (parsed.passage && parsed.passage.length > 35) {
-      html += `<div class="stem-box">${esc(parsed.stem)}</div>`;
-      html += `<div style="margin-bottom:8px;">
-        <button class="btn btn-sm btn-ghost" onclick="toggleGichulPassage()">${gcState.showPassage ? '지문 접기' : '지문 전문 펼치기'}</button>
-      </div>`;
-      if (gcState.showPassage) html += `<div class="passage-panel">${esc(parsed.passage)}</div>`;
-      if (parsed.bogi) html += `<div class="bogi-panel">${esc(parsed.bogi)}</div>`;
-      if (parsed.choicesRaw) html += `<div class="full-text-box">${esc(parsed.choicesRaw)}</div>`;
-    } else {
-      html += `<div class="full-text-box">${esc(q.t)}</div>`;
-    }
+    html += renderStructuredBoxes(q.t, {
+      rec,
+      ans,
+      onPick: 'answerGichul',
+      showPassage: gcState.showPassage,
+      togglePassageFn: 'toggleGichulPassage()'
+    });
   }
 
   html += `<div class="ans-bar">
@@ -2029,17 +2339,13 @@ function renderMockQuestion() {
     return `<button class="q-pill ${cls}" onclick="jumpMockQ(${idx})">${item.n}</button>`;
   }).join('') + `</div>`;
 
-  if (parsed.passage && parsed.passage.length > 35) {
-    html += `<div class="stem-box">${esc(parsed.stem)}</div>`;
-    html += `<div style="margin-bottom:8px;">
-      <button class="btn btn-sm btn-ghost" onclick="toggleMockPassage()">${mkState.showPassage ? '지문 접기' : '지문 전문 펼치기'}</button>
-    </div>`;
-    if (mkState.showPassage) html += `<div class="passage-panel">${esc(parsed.passage)}</div>`;
-    if (parsed.bogi) html += `<div class="bogi-panel">${esc(parsed.bogi)}</div>`;
-    if (parsed.choicesRaw) html += `<div class="full-text-box">${esc(parsed.choicesRaw)}</div>`;
-  } else {
-    html += `<div class="full-text-box">${esc(q.t)}</div>`;
-  }
+  html += renderStructuredBoxes(q.t, {
+    rec,
+    ans: 0,
+    onPick: 'answerMock',
+    showPassage: mkState.showPassage,
+    togglePassageFn: 'toggleMockPassage()'
+  });
 
   html += `<div class="ans-bar">
     <div class="ans-btns">` + [1,2,3,4,5].map(n =>
@@ -2724,14 +3030,14 @@ function renderSpecialDetail() {
 
       ${c.q.length > 1 ? `<div class="q-jump-bar">${pills}</div>` : ''}
 
-      ${c.passage ? `
-        <div style="margin-bottom:10px;">
-          <button class="btn btn-ghost btn-sm" onclick="toggleSpecialPassage()">${spState.showPassage ? '지문 접기 ▲' : '지문 펼치기 ▼'}</button>
-        </div>
-        ${spState.showPassage ? `<div class="passage-panel">${esc(c.passage)}</div>` : ''}
-      ` : ''}
-
-      <div class="full-text-box">${esc(q.t)}</div>
+      ${renderStructuredBoxes(q.t, {
+        rec: prev,
+        ans: q.a || 0,
+        onPick: 'answerSpecial',
+        externalPassage: c.passage || '',
+        showPassage: spState.showPassage,
+        togglePassageFn: 'toggleSpecialPassage()'
+      })}
 
       <div class="ans-bar">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
